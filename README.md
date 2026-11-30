@@ -203,6 +203,6 @@ AWS_CONFIG_FILE=$PWD/.dvc/aws_config dvc pull
 ## 🙏 相关项目
 
 - [Chobits-Chii-TTS](https://github.com/Anime2Real/Chobits-Chii-TTS) — 小叽声线 TTS（GPT-SoVITS / CosyVoice 两方案，本数据集是其训练数据来源）
-- [Chobits-Chii-ASR](https://github.com/Anime2Real/Chobits-Chii-ASR) — 语音识别服务（批量 + 流式，以本数据集为评测数据来源）
+- [Chobits-ASR](https://github.com/Anime2Real/Chobits-ASR) — 语音识别服务（批量 + 流式，以本数据集为评测数据来源）
 - [Chobits-Chii-Mascot](https://github.com/Anime2Real/Chobits-Chii-Mascot) — 桌面端桌宠客户端（Electron，Live2D / 视频精灵双渲染）
 - [Chobits-Chii-Pipecat](https://github.com/Anime2Real/Chobits-Chii-Pipecat) — 实时语音对话 pipeline 编排
