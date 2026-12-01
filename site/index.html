@@ -1,0 +1,5045 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chii Voice v1.0 · 试听</title>
+<meta name="description" content="Chobits-Chii-Voice v1.0 全部 485 条音频在线试听：24 集、约 21.3 分钟，全部片段经人工复听确认。">
+<meta name="theme-color" content="#0e131b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%238fc7ff'/%3E%3Ccircle cx='24' cy='28' r='4' fill='%230e131b'/%3E%3Ccircle cx='40' cy='28' r='4' fill='%230e131b'/%3E%3Cpath d='M24 40c5 4 11 4 16 0' stroke='%230e131b' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("chii-theme");
+    var theme = (saved === "light" || saved === "dark") ? saved :
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --bg: #0e131b;
+    --bg-soft: #151c26;
+    --card: #181f2a;
+    --card-hover: #1e2734;
+    --line: #28323f;
+    --line-strong: #364253;
+    --text: #edf4fc;
+    --muted: #9fb0c5;
+    --dim: #6f8096;
+    --accent: #8fc7ff;
+    --accent-soft: rgba(143, 199, 255, .14);
+    --accent-soft-strong: rgba(143, 199, 255, .24);
+    --accent-border: rgba(143, 199, 255, .55);
+    --accent-ring: rgba(143, 199, 255, .18);
+    --panel: rgba(21, 28, 38, .6);
+    --glow-blue: rgba(143, 199, 255, .14);
+    --glow-warm: rgba(255, 214, 153, .06);
+    --shadow: rgba(0, 0, 0, .25);
+    --bar-bg: rgba(14, 19, 27, .92);
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239fb0c5' stroke-width='1.4'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    --bg: #f4f8fd;
+    --bg-soft: #e9f0f8;
+    --card: #ffffff;
+    --card-hover: #f7fbff;
+    --line: #dde7f1;
+    --line-strong: #c9d7e6;
+    --text: #1a2430;
+    --muted: #5e7186;
+    --dim: #8a9aab;
+    --accent: #2f6fa8;
+    --accent-soft: rgba(47, 111, 168, .09);
+    --accent-soft-strong: rgba(47, 111, 168, .16);
+    --accent-border: rgba(47, 111, 168, .45);
+    --accent-ring: rgba(47, 111, 168, .14);
+    --panel: rgba(255, 255, 255, .68);
+    --glow-blue: rgba(143, 199, 255, .22);
+    --glow-warm: rgba(255, 214, 153, .12);
+    --shadow: rgba(40, 70, 100, .12);
+    --bar-bg: rgba(255, 255, 255, .92);
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235e7186' stroke-width='1.4'/%3E%3C/svg%3E");
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC",
+          "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+    background:
+      radial-gradient(900px 420px at 10% -8%, var(--glow-blue), transparent 62%),
+      radial-gradient(760px 380px at 94% 4%, var(--glow-warm), transparent 58%),
+      var(--bg);
+    min-height: 100vh;
+    padding-bottom: 96px;
+  }
+  .wrap { width: min(1060px, calc(100% - 40px)); margin: 0 auto; }
+  header { padding: 56px 0 24px; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-size: 12px; font-weight: 650;
+    letter-spacing: .14em; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+  .theme-btn {
+    display: inline-flex; align-items: center; gap: 7px; flex: none;
+    padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px;
+    background: var(--bg-soft); color: var(--muted); font: inherit; font-size: 12.5px;
+    cursor: pointer; white-space: nowrap;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .theme-btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .theme-btn svg { width: 14px; height: 14px; flex: none; }
+  .icon-sun { display: none; }
+  html[data-theme="light"] .icon-sun { display: inline; }
+  html[data-theme="light"] .icon-moon { display: none; }
+  h1 {
+    margin: 12px 0 10px; font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.15; letter-spacing: -.01em; font-weight: 720;
+  }
+  h1 small { color: var(--dim); font-weight: 450; font-size: .42em; letter-spacing: .04em; }
+  .sub { margin: 0; color: var(--muted); max-width: 780px; }
+  .sub a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-border); }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 20px;
+    padding: 15px 20px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--panel);
+  }
+  .stat { display: flex; align-items: baseline; gap: 7px; }
+  .stat b { font-size: 19px; font-weight: 680; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--dim); font-size: 12.5px; }
+  .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); align-self: center; }
+
+  .controls {
+    position: sticky; top: 0; z-index: 15;
+    margin: 24px 0 14px; padding: 13px 0 12px;
+    background: linear-gradient(var(--bg) 80%, transparent);
+  }
+  .control-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .search {
+    flex: 1 1 260px; min-width: 210px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg-soft);
+  }
+  .search svg { flex: none; opacity: .5; }
+  .search input {
+    flex: 1; min-width: 0; padding: 9px 0; border: 0; outline: 0;
+    background: transparent; color: var(--text); font: inherit; font-size: 14px;
+  }
+  .search input::placeholder { color: var(--dim); }
+  select {
+    padding: 8px 30px 8px 11px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg-soft) var(--select-arrow) no-repeat right 11px center;
+    color: var(--text); font: inherit; font-size: 13px; appearance: none; cursor: pointer;
+    max-width: 190px;
+  }
+  .ctrl-btn {
+    padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg-soft); color: var(--muted); font: inherit; font-size: 13px;
+    font-weight: 600; cursor: pointer; white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .ctrl-btn:hover { color: var(--text); border-color: var(--line-strong); }
+  .ctrl-btn.primary { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+  .ctrl-btn.primary:hover { background: var(--accent-soft-strong); }
+  .ctrl-btn.active { background: var(--accent-soft-strong); border-color: var(--accent); color: var(--accent); }
+  .meta-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+    margin-top: 10px; color: var(--dim); font-size: 12.5px;
+  }
+  .meta-row b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 120px; }
+  .clip {
+    display: flex; align-items: center; gap: 13px;
+    padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card);
+    transition: background .15s, border-color .15s, box-shadow .15s;
+  }
+  .clip:hover { background: var(--card-hover); border-color: var(--line-strong); }
+  .clip.is-current { border-color: var(--accent-border); }
+  .clip.is-playing { box-shadow: 0 0 0 1px var(--accent-ring); }
+  .row-play {
+    flex: none; width: 36px; height: 36px; padding: 0;
+    display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 50%;
+    background: var(--bg-soft); color: var(--accent); cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .row-play:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+  .row-play svg { width: 15px; height: 15px; }
+  .row-play .icon-pause { display: none; }
+  .clip.is-current.is-playing .row-play .icon-play { display: none; }
+  .clip.is-current.is-playing .row-play .icon-pause { display: block; }
+  .body { flex: 1; min-width: 0; }
+  .topline { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .num {
+    flex: none; color: var(--dim); font-size: 11.5px; font-weight: 650;
+    font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .ep {
+    flex: none; color: var(--muted); font-size: 11.5px; padding: 0 7px;
+    border: 1px solid var(--line); border-radius: 99px;
+  }
+  .dur { flex: none; color: var(--dim); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .file {
+    margin-left: auto; min-width: 0; color: var(--dim); font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    max-width: 38%;
+  }
+  .ja {
+    margin: 4px 0 0; font-size: 15.5px; line-height: 1.55; letter-spacing: .01em;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Songti SC", serif;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .empty {
+    padding: 56px 20px; text-align: center; color: var(--dim);
+    border: 1px dashed var(--line); border-radius: 14px;
+  }
+
+  .pager {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px 18px;
+    margin: 18px 0 10px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+  }
+  .pager-info { color: var(--dim); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .pager-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+  .page-nums { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+  .pager button {
+    min-width: 32px; height: 32px; padding: 0 9px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg-soft); color: var(--muted);
+    font: inherit; font-size: 12.5px; cursor: pointer;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .pager button:hover:not(:disabled) { color: var(--text); border-color: var(--line-strong); }
+  .pager button.on { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 650; }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  .pager .gap { color: var(--dim); padding: 0 2px; font-size: 12px; }
+
+  footer {
+    margin: 8px 0 26px; color: var(--dim); font-size: 12px; line-height: 1.8;
+  }
+  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+  footer a:hover { color: var(--accent); border-bottom-color: var(--accent-border); }
+
+  .player-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    border-top: 1px solid var(--line); background: var(--bar-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 -10px 30px var(--shadow);
+  }
+  .player-inner {
+    width: min(1060px, calc(100% - 40px)); margin: 0 auto;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px) auto;
+    gap: 18px; align-items: center; padding: 10px 0;
+  }
+  .player-info { min-width: 0; }
+  .player-kicker { color: var(--accent); font-size: 10.5px; font-weight: 650; letter-spacing: .1em; }
+  .player-title {
+    color: var(--text); font-size: 13.5px; font-weight: 600; margin-top: 1px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .player-text {
+    color: var(--muted); font-size: 12px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .player-audio audio { width: 100%; height: 34px; display: block; }
+  .player-nav { display: flex; gap: 6px; }
+  .player-nav button {
+    padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg-soft); color: var(--muted); font: inherit; font-size: 12px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .player-nav button:hover { color: var(--text); border-color: var(--line-strong); }
+
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 28px); }
+    header { padding-top: 38px; }
+    .controls { position: static; margin-top: 18px; }
+    .control-row { gap: 8px; }
+    .search { flex-basis: 100%; }
+    select { flex: 1 1 140px; max-width: none; }
+    .ctrl-btn { flex: 1 1 auto; text-align: center; }
+    .file { display: none; }
+    .clip { gap: 10px; padding: 10px 12px; }
+    .ja { font-size: 14.5px; }
+    .pager { flex-direction: column; align-items: flex-start; }
+    .pager-nav { width: 100%; }
+    .player-inner { grid-template-columns: 1fr; gap: 6px; padding: 9px 0; }
+    .player-text { display: none; }
+    .player-nav { justify-content: flex-end; }
+    body { padding-bottom: 164px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hero-top">
+      <div class="eyebrow">Chobits-Chii-Voice · v1.0</div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="切换亮色 / 暗色主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <span id="themeLabel">暗色</span>
+      </button>
+    </div>
+    <h1>ちぃ 语音试听 <small>Chii Voice</small></h1>
+    <p class="sub">公开数据集 v1.0 的全部 485 条音频，约 21.30 分钟。全部片段经人工复听确认，
+      数据来自 <a href="https://huggingface.co/datasets/chenxin199305/Chobits-Chii-Voice" target="_blank" rel="noreferrer">Hugging Face 数据集</a>。</p>
+    <div class="stats">
+      <div class="stat"><b>485</b><span>条片段</span></div>
+      <div class="dot"></div>
+      <div class="stat"><b>21.30</b><span>分钟</span></div>
+      <div class="dot"></div>
+      <div class="stat"><b>24</b><span>个来源集</span></div>
+      <div class="dot"></div>
+      <div class="stat"><b>22.05</b><span>kHz · 单声道</span></div>
+      <div class="dot"></div>
+      <div class="stat"><b>100%</b><span>人工复听</span></div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="筛选与播放控制">
+    <div class="control-row">
+      <label class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜索日文、文件名或集数…" autocomplete="off">
+      </label>
+      <select id="ep" aria-label="按来源集筛选">
+        <option value="all">全部集数</option>
+        <option value="ep01">第 1 话（2 条）</option><option value="ep02">第 2 话（12 条）</option><option value="ep03">第 3 话（20 条）</option><option value="ep04">第 4 话（33 条）</option><option value="ep05">第 5 话（26 条）</option><option value="ep06">第 6 话（23 条）</option><option value="ep07">第 7 话（20 条）</option><option value="ep08">第 8 话（42 条）</option><option value="ep09">第 9 话（36 条）</option><option value="ep10">第 10 话（17 条）</option><option value="ep11">第 11 话（23 条）</option><option value="ep12">第 12 话（19 条）</option><option value="ep13">第 13 话（18 条）</option><option value="ep14">第 14 话（12 条）</option><option value="ep15">第 15 话（4 条）</option><option value="ep16">第 16 话（49 条）</option><option value="ep17">第 17 话（20 条）</option><option value="ep18">第 18 话（31 条）</option><option value="ep19">第 19 话（3 条）</option><option value="ep20">第 20 话（15 条）</option><option value="ep21">第 21 话（15 条）</option><option value="ep22">第 22 话（22 条）</option><option value="ep23">第 23 话（11 条）</option><option value="ep24">第 24 话（12 条）</option>
+      </select>
+      <button class="ctrl-btn primary" id="continuousBtn" type="button">连续播放</button>
+      <button class="ctrl-btn" id="randomBtn" type="button">随机播放</button>
+    </div>
+    <div class="meta-row">
+      <span>符合 <b id="count">485</b> 条</span>
+      <span>·</span>
+      <span>每页 20 条</span>
+      <span>·</span>
+      <span>点击任意片段开始试听，连续播放会跨页自动接续</span>
+    </div>
+  </section>
+
+  <main class="list" id="list"></main>
+
+  <nav class="pager" id="pager" aria-label="分页">
+    <span class="pager-info" id="pagerInfo"></span>
+    <div class="pager-nav">
+      <button id="prevPage" type="button" aria-label="上一页">上一页</button>
+      <div class="page-nums" id="pageNums"></div>
+      <button id="nextPage" type="button" aria-label="下一页">下一页</button>
+    </div>
+  </nav>
+
+  <footer>
+    仅限非商用研究、学习与同人演示；禁止商业使用、冒充声优或宣称获得官方授权。
+    角色、动画、音乐与声优权利归相关权利方，权利方要求时将下架。<br>
+    数据：<a href="metadata.csv">metadata.csv</a> · <a href="metadata_full.csv">metadata_full.csv</a> ·
+    <a href="https://github.com/Anime2Real/Chobits-Chii-Voice" target="_blank" rel="noreferrer">GitHub 仓库</a> ·
+    <a href="https://huggingface.co/datasets/chenxin199305/Chobits-Chii-Voice" target="_blank" rel="noreferrer">Hugging Face</a> ·
+    <a href="https://github.com/Anime2Real/Chobits-Chii-Voice/blob/main/DATASET-TERMS.md" target="_blank" rel="noreferrer">数据条款</a><br>
+    列表时长按实际 WAV 计算。音频通过 Hugging Face 在线加载，不随 GitHub 仓库分发。
+  </footer>
+</div>
+
+<div class="player-bar">
+  <div class="player-inner">
+    <div class="player-info">
+      <div class="player-kicker" id="nowKicker">CHII VOICE · v1.0</div>
+      <div class="player-title" id="nowTitle">选择一条片段开始试听</div>
+      <div class="player-text" id="nowText">点击列表里的播放按钮，或使用连续播放 / 随机播放。</div>
+    </div>
+    <div class="player-audio">
+      <audio id="audio" controls preload="none" aria-label="当前片段音频"></audio>
+    </div>
+    <div class="player-nav">
+      <button id="prevBtn" type="button" aria-label="上一段">上一段</button>
+      <button id="nextBtn" type="button" aria-label="下一段">下一段</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CLIPS = [
+  {
+    "id": "ep01_01042.52s",
+    "n": 1,
+    "ep": "ep01",
+    "epLabel": "第 1 话",
+    "dur": 1.09,
+    "text": "チー",
+    "file": "ep01_01042.52s"
+  },
+  {
+    "id": "ep01_01203.76s",
+    "n": 2,
+    "ep": "ep01",
+    "epLabel": "第 1 话",
+    "dur": 1.07,
+    "text": "チチ!",
+    "file": "ep01_01203.76s"
+  },
+  {
+    "id": "ep02_00166.40s",
+    "n": 3,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.06,
+    "text": "超火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火火",
+    "file": "ep02_00166.40s"
+  },
+  {
+    "id": "ep02_00667.42s",
+    "n": 4,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 2.73,
+    "text": "チーーーーーーチーーーーーン",
+    "file": "ep02_00667.42s"
+  },
+  {
+    "id": "ep02_00795.92s",
+    "n": 5,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.86,
+    "text": "ちー",
+    "file": "ep02_00795.92s"
+  },
+  {
+    "id": "ep02_00961.56s",
+    "n": 6,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.19,
+    "text": "チ элект",
+    "file": "ep02_00961.56s"
+  },
+  {
+    "id": "ep02_01134.26s",
+    "n": 7,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.61,
+    "text": "チatsächlich",
+    "file": "ep02_01134.26s"
+  },
+  {
+    "id": "ep02_01146.29s",
+    "n": 8,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 3.53,
+    "text": "ちー",
+    "file": "ep02_01146.29s"
+  },
+  {
+    "id": "ep02_01189.62s",
+    "n": 9,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 2.06,
+    "text": "ティ・・・",
+    "file": "ep02_01189.62s"
+  },
+  {
+    "id": "ep02_01195.68s",
+    "n": 10,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.9,
+    "text": "ふ六",
+    "file": "ep02_01195.68s"
+  },
+  {
+    "id": "ep02_01246.34s",
+    "n": 11,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.48,
+    "text": "チーン",
+    "file": "ep02_01246.34s"
+  },
+  {
+    "id": "ep02_01268.72s",
+    "n": 12,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.6,
+    "text": "ちっ",
+    "file": "ep02_01268.72s"
+  },
+  {
+    "id": "ep02_01273.42s",
+    "n": 13,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.14,
+    "text": "キー",
+    "file": "ep02_01273.42s"
+  },
+  {
+    "id": "ep02_01284.48s",
+    "n": 14,
+    "ep": "ep02",
+    "epLabel": "第 2 话",
+    "dur": 1.25,
+    "text": "ちぃー",
+    "file": "ep02_01284.48s"
+  },
+  {
+    "id": "ep03_00195.04s",
+    "n": 15,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 1.3,
+    "text": "ちーーーーーー",
+    "file": "ep03_00195.04s"
+  },
+  {
+    "id": "ep03_00201.36s",
+    "n": 16,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 1.86,
+    "text": "キー",
+    "file": "ep03_00201.36s"
+  },
+  {
+    "id": "ep03_00204.52s",
+    "n": 17,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 3.28,
+    "text": "いっ いってらっしゃ",
+    "file": "ep03_00204.52s"
+  },
+  {
+    "id": "ep03_00210.96s",
+    "n": 18,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.67,
+    "text": "いってらっしゃい",
+    "file": "ep03_00210.96s"
+  },
+  {
+    "id": "ep03_00218.14s",
+    "n": 19,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 1.95,
+    "text": "いってらっしゃい",
+    "file": "ep03_00218.14s"
+  },
+  {
+    "id": "ep03_00230.86s",
+    "n": 20,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.25,
+    "text": "ひでき",
+    "file": "ep03_00230.86s"
+  },
+  {
+    "id": "ep03_00238.56s",
+    "n": 21,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.19,
+    "text": "ひできひでき",
+    "file": "ep03_00238.56s"
+  },
+  {
+    "id": "ep03_00241.60s",
+    "n": 22,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 1.63,
+    "text": "ひがき ひがき",
+    "file": "ep03_00241.60s"
+  },
+  {
+    "id": "ep03_00277.54s",
+    "n": 23,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.38,
+    "text": "いってらっしゃい",
+    "file": "ep03_00277.54s"
+  },
+  {
+    "id": "ep03_00292.54s",
+    "n": 24,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 4.57,
+    "text": "ひでき",
+    "file": "ep03_00292.54s"
+  },
+  {
+    "id": "ep03_00624.26s",
+    "n": 25,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.03,
+    "text": "ひでき",
+    "file": "ep03_00624.26s"
+  },
+  {
+    "id": "ep03_01224.90s",
+    "n": 26,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.08,
+    "text": "いってらっしゃい",
+    "file": "ep03_01224.90s"
+  },
+  {
+    "id": "ep03_01239.80s",
+    "n": 27,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.93,
+    "text": "おかえりなさい",
+    "file": "ep03_01239.80s"
+  },
+  {
+    "id": "ep03_01244.46s",
+    "n": 28,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.1,
+    "text": "おかえりなさい",
+    "file": "ep03_01244.46s"
+  },
+  {
+    "id": "ep03_01254.14s",
+    "n": 29,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 1.91,
+    "text": "バイト",
+    "file": "ep03_01254.14s"
+  },
+  {
+    "id": "ep03_01268.22s",
+    "n": 30,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.07,
+    "text": "ち、安心?",
+    "file": "ep03_01268.22s"
+  },
+  {
+    "id": "ep03_01273.90s",
+    "n": 31,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.12,
+    "text": "うれっ しぃ",
+    "file": "ep03_01273.90s"
+  },
+  {
+    "id": "ep03_01275.78s",
+    "n": 32,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 6.31,
+    "text": "うれしいちわからない",
+    "file": "ep03_01275.78s"
+  },
+  {
+    "id": "ep03_01287.60s",
+    "n": 33,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 2.58,
+    "text": "うれしい",
+    "file": "ep03_01287.60s"
+  },
+  {
+    "id": "ep03_01325.40s",
+    "n": 34,
+    "ep": "ep03",
+    "epLabel": "第 3 话",
+    "dur": 1.36,
+    "text": "ひでき!",
+    "file": "ep03_01325.40s"
+  },
+  {
+    "id": "ep04_00185.58s",
+    "n": 35,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.1,
+    "text": "おかえりなさい。",
+    "file": "ep04_00185.58s"
+  },
+  {
+    "id": "ep04_00195.72s",
+    "n": 36,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.91,
+    "text": "地位覚えた",
+    "file": "ep04_00195.72s"
+  },
+  {
+    "id": "ep04_00205.58s",
+    "n": 37,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.65,
+    "text": "あれ",
+    "file": "ep04_00205.58s"
+  },
+  {
+    "id": "ep04_00208.58s",
+    "n": 38,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.5,
+    "text": "管理人さんがくれた",
+    "file": "ep04_00208.58s"
+  },
+  {
+    "id": "ep04_00319.46s",
+    "n": 39,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.91,
+    "text": "おかず?",
+    "file": "ep04_00319.46s"
+  },
+  {
+    "id": "ep04_00340.34s",
+    "n": 40,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 3.46,
+    "text": "チー覚えた",
+    "file": "ep04_00340.34s"
+  },
+  {
+    "id": "ep04_00396.02s",
+    "n": 41,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.19,
+    "text": "行ってきます",
+    "file": "ep04_00396.02s"
+  },
+  {
+    "id": "ep04_00407.14s",
+    "n": 42,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 4.7,
+    "text": "寄り道 知らない人 車",
+    "file": "ep04_00407.14s"
+  },
+  {
+    "id": "ep04_00416.76s",
+    "n": 43,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.53,
+    "text": "パンツください",
+    "file": "ep04_00416.76s"
+  },
+  {
+    "id": "ep04_00424.18s",
+    "n": 44,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.7,
+    "text": "ちいわかった",
+    "file": "ep04_00424.18s"
+  },
+  {
+    "id": "ep04_00425.74s",
+    "n": 45,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.73,
+    "text": "行ってきます",
+    "file": "ep04_00425.74s"
+  },
+  {
+    "id": "ep04_00562.40s",
+    "n": 46,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.92,
+    "text": "チン",
+    "file": "ep04_00562.40s"
+  },
+  {
+    "id": "ep04_00601.32s",
+    "n": 47,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.09,
+    "text": "パンツ",
+    "file": "ep04_00601.32s"
+  },
+  {
+    "id": "ep04_00614.72s",
+    "n": 48,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.65,
+    "text": "パンツ買えない",
+    "file": "ep04_00614.72s"
+  },
+  {
+    "id": "ep04_00639.12s",
+    "n": 49,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.28,
+    "text": "パンツください",
+    "file": "ep04_00639.12s"
+  },
+  {
+    "id": "ep04_00647.12s",
+    "n": 50,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.62,
+    "text": "でもパンツ",
+    "file": "ep04_00647.12s"
+  },
+  {
+    "id": "ep04_00653.86s",
+    "n": 51,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 3.91,
+    "text": "パンツ",
+    "file": "ep04_00653.86s"
+  },
+  {
+    "id": "ep04_00690.24s",
+    "n": 52,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.53,
+    "text": "つばんつ",
+    "file": "ep04_00690.24s"
+  },
+  {
+    "id": "ep04_00726.58s",
+    "n": 53,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 3.32,
+    "text": "パンチ",
+    "file": "ep04_00726.58s"
+  },
+  {
+    "id": "ep04_00729.86s",
+    "n": 54,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.24,
+    "text": "パンツ",
+    "file": "ep04_00729.86s"
+  },
+  {
+    "id": "ep04_00750.86s",
+    "n": 55,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.06,
+    "text": "チップ",
+    "file": "ep04_00750.86s"
+  },
+  {
+    "id": "ep04_00756.86s",
+    "n": 56,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 4.41,
+    "text": "パンツ違う",
+    "file": "ep04_00756.86s"
+  },
+  {
+    "id": "ep04_00760.98s",
+    "n": 57,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 4.05,
+    "text": "ちっすもも",
+    "file": "ep04_00760.98s"
+  },
+  {
+    "id": "ep04_00977.48s",
+    "n": 58,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.09,
+    "text": "パンツ",
+    "file": "ep04_00977.48s"
+  },
+  {
+    "id": "ep04_01064.10s",
+    "n": 59,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.31,
+    "text": "パンツ買える",
+    "file": "ep04_01064.10s"
+  },
+  {
+    "id": "ep04_01145.60s",
+    "n": 60,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.17,
+    "text": "ちぃ",
+    "file": "ep04_01145.60s"
+  },
+  {
+    "id": "ep04_01148.60s",
+    "n": 61,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 3.09,
+    "text": "パンツない",
+    "file": "ep04_01148.60s"
+  },
+  {
+    "id": "ep04_01159.60s",
+    "n": 62,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 3.22,
+    "text": "パンツください",
+    "file": "ep04_01159.60s"
+  },
+  {
+    "id": "ep04_01208.84s",
+    "n": 63,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.73,
+    "text": "パンツください",
+    "file": "ep04_01208.84s"
+  },
+  {
+    "id": "ep04_01210.54s",
+    "n": 64,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.39,
+    "text": "ひできが欲しがってるって",
+    "file": "ep04_01210.54s"
+  },
+  {
+    "id": "ep04_01236.70s",
+    "n": 65,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.34,
+    "text": "ちー",
+    "file": "ep04_01236.70s"
+  },
+  {
+    "id": "ep04_01249.22s",
+    "n": 66,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 1.94,
+    "text": "失礼します",
+    "file": "ep04_01249.22s"
+  },
+  {
+    "id": "ep04_01313.54s",
+    "n": 67,
+    "ep": "ep04",
+    "epLabel": "第 4 话",
+    "dur": 2.8,
+    "text": "変態",
+    "file": "ep04_01313.54s"
+  },
+  {
+    "id": "ep05_00238.25s",
+    "n": 68,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.9,
+    "text": "キレキおかえり",
+    "file": "ep05_00238.25s"
+  },
+  {
+    "id": "ep05_00242.88s",
+    "n": 69,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 1.67,
+    "text": "ちーちー",
+    "file": "ep05_00242.88s"
+  },
+  {
+    "id": "ep05_00259.60s",
+    "n": 70,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.44,
+    "text": "勉強",
+    "file": "ep05_00259.60s"
+  },
+  {
+    "id": "ep05_00275.12s",
+    "n": 71,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.56,
+    "text": "勉強大変。",
+    "file": "ep05_00275.12s"
+  },
+  {
+    "id": "ep05_00328.04s",
+    "n": 72,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.16,
+    "text": "ちーん",
+    "file": "ep05_00328.04s"
+  },
+  {
+    "id": "ep05_00418.90s",
+    "n": 73,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.1,
+    "text": "チー!チー!",
+    "file": "ep05_00418.90s"
+  },
+  {
+    "id": "ep05_00423.90s",
+    "n": 74,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 0.96,
+    "text": "ちー",
+    "file": "ep05_00423.90s"
+  },
+  {
+    "id": "ep05_00426.90s",
+    "n": 75,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 1.06,
+    "text": "チーン",
+    "file": "ep05_00426.90s"
+  },
+  {
+    "id": "ep05_00510.78s",
+    "n": 76,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.11,
+    "text": "チー",
+    "file": "ep05_00510.78s"
+  },
+  {
+    "id": "ep05_00517.24s",
+    "n": 77,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 1.75,
+    "text": "キキrals",
+    "file": "ep05_00517.24s"
+  },
+  {
+    "id": "ep05_00559.90s",
+    "n": 78,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.18,
+    "text": "ふぅ",
+    "file": "ep05_00559.90s"
+  },
+  {
+    "id": "ep05_00594.74s",
+    "n": 79,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.24,
+    "text": "プレゼント?",
+    "file": "ep05_00594.74s"
+  },
+  {
+    "id": "ep05_00599.34s",
+    "n": 80,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 1.15,
+    "text": "チーニー",
+    "file": "ep05_00599.34s"
+  },
+  {
+    "id": "ep05_00612.50s",
+    "n": 81,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 1.93,
+    "text": "ありがとう",
+    "file": "ep05_00612.50s"
+  },
+  {
+    "id": "ep05_00748.60s",
+    "n": 82,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.12,
+    "text": "チーン",
+    "file": "ep05_00748.60s"
+  },
+  {
+    "id": "ep05_00754.36s",
+    "n": 83,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 3.06,
+    "text": "チー",
+    "file": "ep05_00754.36s"
+  },
+  {
+    "id": "ep05_00977.62s",
+    "n": 84,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 4.03,
+    "text": "おー",
+    "file": "ep05_00977.62s"
+  },
+  {
+    "id": "ep05_01128.98s",
+    "n": 85,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.48,
+    "text": "パイッチョン",
+    "file": "ep05_01128.98s"
+  },
+  {
+    "id": "ep05_01132.36s",
+    "n": 86,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 3.15,
+    "text": "ひでき、バイト",
+    "file": "ep05_01132.36s"
+  },
+  {
+    "id": "ep05_01139.32s",
+    "n": 87,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 1.07,
+    "text": "ちっ",
+    "file": "ep05_01139.32s"
+  },
+  {
+    "id": "ep05_01186.20s",
+    "n": 88,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 1.49,
+    "text": "ひでき、バイト!",
+    "file": "ep05_01186.20s"
+  },
+  {
+    "id": "ep05_01210.82s",
+    "n": 89,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.06,
+    "text": "イデキ、ファイト!",
+    "file": "ep05_01210.82s"
+  },
+  {
+    "id": "ep05_01260.92s",
+    "n": 90,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.23,
+    "text": "ち",
+    "file": "ep05_01260.92s"
+  },
+  {
+    "id": "ep05_01269.66s",
+    "n": 91,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 3.16,
+    "text": "G",
+    "file": "ep05_01269.66s"
+  },
+  {
+    "id": "ep05_01289.50s",
+    "n": 92,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 1.97,
+    "text": "ちー楽しみ",
+    "file": "ep05_01289.50s"
+  },
+  {
+    "id": "ep05_01447.92s",
+    "n": 93,
+    "ep": "ep05",
+    "epLabel": "第 5 话",
+    "dur": 2.82,
+    "text": "シーン、秀樹の頭心配",
+    "file": "ep05_01447.92s"
+  },
+  {
+    "id": "ep06_00150.00s",
+    "n": 94,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 5.21,
+    "text": "おはよう 秀樹",
+    "file": "ep06_00150.00s"
+  },
+  {
+    "id": "ep06_00159.16s",
+    "n": 95,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 3.23,
+    "text": "他にもいっぱい覚えた",
+    "file": "ep06_00159.16s"
+  },
+  {
+    "id": "ep06_00162.28s",
+    "n": 96,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 3.34,
+    "text": "ひできが教えてくれた",
+    "file": "ep06_00162.28s"
+  },
+  {
+    "id": "ep06_00165.36s",
+    "n": 97,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 1.51,
+    "text": "点灯",
+    "file": "ep06_00165.36s"
+  },
+  {
+    "id": "ep06_00179.98s",
+    "n": 98,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 1.94,
+    "text": "おかず違う?",
+    "file": "ep06_00179.98s"
+  },
+  {
+    "id": "ep06_00197.86s",
+    "n": 99,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 3.32,
+    "text": "ちぃ、具合まだ覚えていない",
+    "file": "ep06_00197.86s"
+  },
+  {
+    "id": "ep06_00263.38s",
+    "n": 100,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 3.16,
+    "text": "いってらっしゃい",
+    "file": "ep06_00263.38s"
+  },
+  {
+    "id": "ep06_00281.26s",
+    "n": 101,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 2.71,
+    "text": "チーン",
+    "file": "ep06_00281.26s"
+  },
+  {
+    "id": "ep06_00841.32s",
+    "n": 102,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 4.07,
+    "text": "お財布",
+    "file": "ep06_00841.32s"
+  },
+  {
+    "id": "ep06_00845.12s",
+    "n": 103,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 3.23,
+    "text": "カバン",
+    "file": "ep06_00845.12s"
+  },
+  {
+    "id": "ep06_00859.72s",
+    "n": 104,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 1.29,
+    "text": "チィ是什麼目少し",
+    "file": "ep06_00859.72s"
+  },
+  {
+    "id": "ep06_00863.08s",
+    "n": 105,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 2.03,
+    "text": "鼻液が…",
+    "file": "ep06_00863.08s"
+  },
+  {
+    "id": "ep06_00865.00s",
+    "n": 106,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 2.18,
+    "text": "教えてくれた",
+    "file": "ep06_00865.00s"
+  },
+  {
+    "id": "ep06_00908.96s",
+    "n": 107,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 1.92,
+    "text": "チー",
+    "file": "ep06_00908.96s"
+  },
+  {
+    "id": "ep06_00928.96s",
+    "n": 108,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 2.05,
+    "text": "ちーよもいー",
+    "file": "ep06_00928.96s"
+  },
+  {
+    "id": "ep06_01024.78s",
+    "n": 109,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 2.76,
+    "text": "ちーつらくない?",
+    "file": "ep06_01024.78s"
+  },
+  {
+    "id": "ep06_01177.78s",
+    "n": 110,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 1.35,
+    "text": "ひでき",
+    "file": "ep06_01177.78s"
+  },
+  {
+    "id": "ep06_01185.64s",
+    "n": 111,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 1.32,
+    "text": "ひでき",
+    "file": "ep06_01185.64s"
+  },
+  {
+    "id": "ep06_01194.42s",
+    "n": 112,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 3.05,
+    "text": "暖かい",
+    "file": "ep06_01194.42s"
+  },
+  {
+    "id": "ep06_01197.42s",
+    "n": 113,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 4.53,
+    "text": "居歴温かい",
+    "file": "ep06_01197.42s"
+  },
+  {
+    "id": "ep06_01201.82s",
+    "n": 114,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 3.44,
+    "text": "すごく温かい",
+    "file": "ep06_01201.82s"
+  },
+  {
+    "id": "ep06_01205.32s",
+    "n": 115,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 2.63,
+    "text": "ちい、うらしい",
+    "file": "ep06_01205.32s"
+  },
+  {
+    "id": "ep06_01447.90s",
+    "n": 116,
+    "ep": "ep06",
+    "epLabel": "第 6 话",
+    "dur": 2.75,
+    "text": "秀樹、誰と話してるの?",
+    "file": "ep06_01447.90s"
+  },
+  {
+    "id": "ep07_00191.42s",
+    "n": 117,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 3.17,
+    "text": "ひでき、うううういってぐるぐるしてた。",
+    "file": "ep07_00191.42s"
+  },
+  {
+    "id": "ep07_00194.44s",
+    "n": 118,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.34,
+    "text": "大丈夫",
+    "file": "ep07_00194.44s"
+  },
+  {
+    "id": "ep07_00210.40s",
+    "n": 119,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 3.35,
+    "text": "ひでき怖かった",
+    "file": "ep07_00210.40s"
+  },
+  {
+    "id": "ep07_00219.90s",
+    "n": 120,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 2.33,
+    "text": "1位 夢わからない",
+    "file": "ep07_00219.90s"
+  },
+  {
+    "id": "ep07_00283.70s",
+    "n": 121,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.4,
+    "text": "バイト?",
+    "file": "ep07_00283.70s"
+  },
+  {
+    "id": "ep07_00303.40s",
+    "n": 122,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.82,
+    "text": "ちいバイトする",
+    "file": "ep07_00303.40s"
+  },
+  {
+    "id": "ep07_00327.78s",
+    "n": 123,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 3.24,
+    "text": "じゃあチンバイトしてもいいの?",
+    "file": "ep07_00327.78s"
+  },
+  {
+    "id": "ep07_00334.90s",
+    "n": 124,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 2.2,
+    "text": "ち、いいバイトする",
+    "file": "ep07_00334.90s"
+  },
+  {
+    "id": "ep07_00358.74s",
+    "n": 125,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.79,
+    "text": "ひできうれしい",
+    "file": "ep07_00358.74s"
+  },
+  {
+    "id": "ep07_00534.34s",
+    "n": 126,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 2.18,
+    "text": "いいバイトない",
+    "file": "ep07_00534.34s"
+  },
+  {
+    "id": "ep07_00548.70s",
+    "n": 127,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 2.7,
+    "text": "バイト探してる",
+    "file": "ep07_00548.70s"
+  },
+  {
+    "id": "ep07_00776.42s",
+    "n": 128,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 2.82,
+    "text": "G作ったの誰か知らない",
+    "file": "ep07_00776.42s"
+  },
+  {
+    "id": "ep07_00783.96s",
+    "n": 129,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 4.2,
+    "text": "秀樹は地位を拾ってくれた",
+    "file": "ep07_00783.96s"
+  },
+  {
+    "id": "ep07_00788.02s",
+    "n": 130,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.87,
+    "text": "でも作ってない",
+    "file": "ep07_00788.02s"
+  },
+  {
+    "id": "ep07_00797.36s",
+    "n": 131,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.56,
+    "text": "ついてる?",
+    "file": "ep07_00797.36s"
+  },
+  {
+    "id": "ep07_00800.18s",
+    "n": 132,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.94,
+    "text": "幸せ",
+    "file": "ep07_00800.18s"
+  },
+  {
+    "id": "ep07_00802.02s",
+    "n": 133,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 5.1,
+    "text": "それ秀樹にとっていいこと?",
+    "file": "ep07_00802.02s"
+  },
+  {
+    "id": "ep07_01053.40s",
+    "n": 134,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 2.1,
+    "text": "チー、何をやる?",
+    "file": "ep07_01053.40s"
+  },
+  {
+    "id": "ep07_01165.44s",
+    "n": 135,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.9,
+    "text": "ダメ",
+    "file": "ep07_01165.44s"
+  },
+  {
+    "id": "ep07_01307.28s",
+    "n": 136,
+    "ep": "ep07",
+    "epLabel": "第 7 话",
+    "dur": 1.12,
+    "text": "チー",
+    "file": "ep07_01307.28s"
+  },
+  {
+    "id": "ep08_00418.82s",
+    "n": 137,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.02,
+    "text": "ひでき",
+    "file": "ep08_00418.82s"
+  },
+  {
+    "id": "ep08_00689.42s",
+    "n": 138,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.3,
+    "text": "バイト",
+    "file": "ep08_00689.42s"
+  },
+  {
+    "id": "ep08_00694.64s",
+    "n": 139,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.34,
+    "text": "ちー、昨日はバイトに行ってた",
+    "file": "ep08_00694.64s"
+  },
+  {
+    "id": "ep08_00703.88s",
+    "n": 140,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.61,
+    "text": "ひでき、ダメだって言った",
+    "file": "ep08_00703.88s"
+  },
+  {
+    "id": "ep08_00706.36s",
+    "n": 141,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.16,
+    "text": "だからチー、やばいばいとはしなかった",
+    "file": "ep08_00706.36s"
+  },
+  {
+    "id": "ep08_00721.54s",
+    "n": 142,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 4.01,
+    "text": "チンがバイトしたらひできうれしいって言った",
+    "file": "ep08_00721.54s"
+  },
+  {
+    "id": "ep08_00744.00s",
+    "n": 143,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.7,
+    "text": "チー、いけない?",
+    "file": "ep08_00744.00s"
+  },
+  {
+    "id": "ep08_00752.34s",
+    "n": 144,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.98,
+    "text": "本当に?",
+    "file": "ep08_00752.34s"
+  },
+  {
+    "id": "ep08_00763.88s",
+    "n": 145,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.79,
+    "text": "チー",
+    "file": "ep08_00763.88s"
+  },
+  {
+    "id": "ep08_00768.16s",
+    "n": 146,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.42,
+    "text": "だって秀樹はチーノ",
+    "file": "ep08_00768.16s"
+  },
+  {
+    "id": "ep08_00777.98s",
+    "n": 147,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.54,
+    "text": "して秀樹嬉しいって言ってた",
+    "file": "ep08_00777.98s"
+  },
+  {
+    "id": "ep08_00789.74s",
+    "n": 148,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 4.53,
+    "text": "うんありがとう秀樹",
+    "file": "ep08_00789.74s"
+  },
+  {
+    "id": "ep08_00794.16s",
+    "n": 149,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.85,
+    "text": "きっちブラシ",
+    "file": "ep08_00794.16s"
+  },
+  {
+    "id": "ep08_00916.22s",
+    "n": 150,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 5.25,
+    "text": "お菓子をお買い上げいただいた方にプレゼントを差し上げています",
+    "file": "ep08_00916.22s"
+  },
+  {
+    "id": "ep08_00921.44s",
+    "n": 151,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 5.7,
+    "text": "ただいまチロル開店5周年の記念フェアを開催中です",
+    "file": "ep08_00921.44s"
+  },
+  {
+    "id": "ep08_00975.82s",
+    "n": 152,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.65,
+    "text": "あたり?",
+    "file": "ep08_00975.82s"
+  },
+  {
+    "id": "ep08_00982.22s",
+    "n": 153,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.99,
+    "text": "チン、バイト初めてだからよくわからない",
+    "file": "ep08_00982.22s"
+  },
+  {
+    "id": "ep08_00986.00s",
+    "n": 154,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.13,
+    "text": "チー、やること間違ってなかった?",
+    "file": "ep08_00986.00s"
+  },
+  {
+    "id": "ep08_01004.82s",
+    "n": 155,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.97,
+    "text": "これお金?",
+    "file": "ep08_01004.82s"
+  },
+  {
+    "id": "ep08_01014.56s",
+    "n": 156,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.24,
+    "text": "この中に入ってるので何か買える?",
+    "file": "ep08_01014.56s"
+  },
+  {
+    "id": "ep08_01020.94s",
+    "n": 157,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.82,
+    "text": "ひできの欲しいものこの中に入ってるので買える",
+    "file": "ep08_01020.94s"
+  },
+  {
+    "id": "ep08_01024.50s",
+    "n": 158,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.8,
+    "text": "ちぃ、わからないこといっぱい",
+    "file": "ep08_01024.50s"
+  },
+  {
+    "id": "ep08_01030.18s",
+    "n": 159,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 4.06,
+    "text": "上田博康店長いろいろ教えてください",
+    "file": "ep08_01030.18s"
+  },
+  {
+    "id": "ep08_01040.70s",
+    "n": 160,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 4.18,
+    "text": "店長この人は店長って呼ぶ",
+    "file": "ep08_01040.70s"
+  },
+  {
+    "id": "ep08_01058.36s",
+    "n": 161,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.46,
+    "text": "ち、いっこ",
+    "file": "ep08_01058.36s"
+  },
+  {
+    "id": "ep08_01063.80s",
+    "n": 162,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.33,
+    "text": "ちいい子",
+    "file": "ep08_01063.80s"
+  },
+  {
+    "id": "ep08_01066.04s",
+    "n": 163,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.38,
+    "text": "ひできが言ってた",
+    "file": "ep08_01066.04s"
+  },
+  {
+    "id": "ep08_01086.58s",
+    "n": 164,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.37,
+    "text": "他にバイトいないの?",
+    "file": "ep08_01086.58s"
+  },
+  {
+    "id": "ep08_01098.82s",
+    "n": 165,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.14,
+    "text": "本当になんでもない",
+    "file": "ep08_01098.82s"
+  },
+  {
+    "id": "ep08_01107.30s",
+    "n": 166,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 4.45,
+    "text": "このフェアが終わってからもチロルでバイトしてくれます",
+    "file": "ep08_01107.30s"
+  },
+  {
+    "id": "ep08_01116.56s",
+    "n": 167,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.77,
+    "text": "良いかどうか秀樹に聞いてくる",
+    "file": "ep08_01116.56s"
+  },
+  {
+    "id": "ep08_01133.56s",
+    "n": 168,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.22,
+    "text": "何がダメ?バイト?",
+    "file": "ep08_01133.56s"
+  },
+  {
+    "id": "ep08_01138.82s",
+    "n": 169,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.83,
+    "text": "抱きつくのダメなの?",
+    "file": "ep08_01138.82s"
+  },
+  {
+    "id": "ep08_01144.22s",
+    "n": 170,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.55,
+    "text": "ちぃ、わからない",
+    "file": "ep08_01144.22s"
+  },
+  {
+    "id": "ep08_01154.58s",
+    "n": 171,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.75,
+    "text": "チーノ",
+    "file": "ep08_01154.58s"
+  },
+  {
+    "id": "ep08_01214.40s",
+    "n": 172,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.82,
+    "text": "ひできちんもっとバイトしていい",
+    "file": "ep08_01214.40s"
+  },
+  {
+    "id": "ep08_01239.24s",
+    "n": 173,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 3.37,
+    "text": "それで秀樹の好きなもの買える?",
+    "file": "ep08_01239.24s"
+  },
+  {
+    "id": "ep08_01265.30s",
+    "n": 174,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.29,
+    "text": "お金いらなかった",
+    "file": "ep08_01265.30s"
+  },
+  {
+    "id": "ep08_01270.34s",
+    "n": 175,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.28,
+    "text": "けど",
+    "file": "ep08_01270.34s"
+  },
+  {
+    "id": "ep08_01277.60s",
+    "n": 176,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.98,
+    "text": "ちぃー",
+    "file": "ep08_01277.60s"
+  },
+  {
+    "id": "ep08_01294.00s",
+    "n": 177,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 2.05,
+    "text": "ひでっ",
+    "file": "ep08_01294.00s"
+  },
+  {
+    "id": "ep08_01298.42s",
+    "n": 178,
+    "ep": "ep08",
+    "epLabel": "第 8 话",
+    "dur": 1.37,
+    "text": "抱きついていい?",
+    "file": "ep08_01298.42s"
+  },
+  {
+    "id": "ep09_00104.00s",
+    "n": 179,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 7.81,
+    "text": "チロルでもらったバイト代",
+    "file": "ep09_00104.00s"
+  },
+  {
+    "id": "ep09_00111.60s",
+    "n": 180,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 5.84,
+    "text": "ひできこれでチーの好きなもの買っていいって言った",
+    "file": "ep09_00111.60s"
+  },
+  {
+    "id": "ep09_00117.34s",
+    "n": 181,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 5.38,
+    "text": "でもやっぱり一位秀樹に何かあげたい",
+    "file": "ep09_00117.34s"
+  },
+  {
+    "id": "ep09_00140.10s",
+    "n": 182,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.47,
+    "text": "いっぱいの参考書",
+    "file": "ep09_00140.10s"
+  },
+  {
+    "id": "ep09_00142.50s",
+    "n": 183,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 3.05,
+    "text": "いっぱいのおかず",
+    "file": "ep09_00142.50s"
+  },
+  {
+    "id": "ep09_00147.10s",
+    "n": 184,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.43,
+    "text": "これ持ってる",
+    "file": "ep09_00147.10s"
+  },
+  {
+    "id": "ep09_00148.32s",
+    "n": 185,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.6,
+    "text": "それ持ってる",
+    "file": "ep09_00148.32s"
+  },
+  {
+    "id": "ep09_00151.10s",
+    "n": 186,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 4.52,
+    "text": "ひできこれ持ってない",
+    "file": "ep09_00151.10s"
+  },
+  {
+    "id": "ep09_00159.80s",
+    "n": 187,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 3.17,
+    "text": "これ、秀樹にあげる",
+    "file": "ep09_00159.80s"
+  },
+  {
+    "id": "ep09_00379.66s",
+    "n": 188,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.29,
+    "text": "ひできおかえり",
+    "file": "ep09_00379.66s"
+  },
+  {
+    "id": "ep09_00391.46s",
+    "n": 189,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 3.26,
+    "text": "チー、秀樹に買ってきた",
+    "file": "ep09_00391.46s"
+  },
+  {
+    "id": "ep09_00416.84s",
+    "n": 190,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.77,
+    "text": "チーも嬉しい顔になる",
+    "file": "ep09_00416.84s"
+  },
+  {
+    "id": "ep09_00418.54s",
+    "n": 191,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.4,
+    "text": "こんな顔になる",
+    "file": "ep09_00418.54s"
+  },
+  {
+    "id": "ep09_00428.58s",
+    "n": 192,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.87,
+    "text": "幸せ",
+    "file": "ep09_00428.58s"
+  },
+  {
+    "id": "ep09_00445.68s",
+    "n": 193,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.19,
+    "text": "いいこと",
+    "file": "ep09_00445.68s"
+  },
+  {
+    "id": "ep09_00464.62s",
+    "n": 194,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.75,
+    "text": "ティー",
+    "file": "ep09_00464.62s"
+  },
+  {
+    "id": "ep09_00499.60s",
+    "n": 195,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 5.94,
+    "text": "とっひできおかずうれしくない",
+    "file": "ep09_00499.60s"
+  },
+  {
+    "id": "ep09_00552.82s",
+    "n": 196,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.29,
+    "text": "ちん",
+    "file": "ep09_00552.82s"
+  },
+  {
+    "id": "ep09_00650.28s",
+    "n": 197,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 3.96,
+    "text": "秀樹昨日行ってたお風呂屋さんって今日行く?",
+    "file": "ep09_00650.28s"
+  },
+  {
+    "id": "ep09_00659.22s",
+    "n": 198,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.14,
+    "text": "わかった",
+    "file": "ep09_00659.22s"
+  },
+  {
+    "id": "ep09_00985.22s",
+    "n": 199,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.34,
+    "text": "ひでき",
+    "file": "ep09_00985.22s"
+  },
+  {
+    "id": "ep09_00987.78s",
+    "n": 200,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.91,
+    "text": "バイト終わった",
+    "file": "ep09_00987.78s"
+  },
+  {
+    "id": "ep09_00991.06s",
+    "n": 201,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 3.05,
+    "text": "これからお風呂",
+    "file": "ep09_00991.06s"
+  },
+  {
+    "id": "ep09_00994.04s",
+    "n": 202,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.88,
+    "text": "一緒にお風呂屋さん行く?",
+    "file": "ep09_00994.04s"
+  },
+  {
+    "id": "ep09_01038.42s",
+    "n": 203,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.54,
+    "text": "ゆぶね",
+    "file": "ep09_01038.42s"
+  },
+  {
+    "id": "ep09_01047.42s",
+    "n": 204,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.41,
+    "text": "血してる",
+    "file": "ep09_01047.42s"
+  },
+  {
+    "id": "ep09_01052.62s",
+    "n": 205,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.72,
+    "text": "じまえにみた",
+    "file": "ep09_01052.62s"
+  },
+  {
+    "id": "ep09_01115.04s",
+    "n": 206,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 3.28,
+    "text": "ちいまねしたまわりをよくみて",
+    "file": "ep09_01115.04s"
+  },
+  {
+    "id": "ep09_01118.80s",
+    "n": 207,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 3.8,
+    "text": "周りを見て秀樹の真似した",
+    "file": "ep09_01118.80s"
+  },
+  {
+    "id": "ep09_01122.32s",
+    "n": 208,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 3.01,
+    "text": "秀樹の真似して後ついてった",
+    "file": "ep09_01122.32s"
+  },
+  {
+    "id": "ep09_01176.80s",
+    "n": 209,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.56,
+    "text": "これ、居歴のおかず。",
+    "file": "ep09_01176.80s"
+  },
+  {
+    "id": "ep09_01217.58s",
+    "n": 210,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.78,
+    "text": "え?ひでき、笑顔を!",
+    "file": "ep09_01217.58s"
+  },
+  {
+    "id": "ep09_01310.74s",
+    "n": 211,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.72,
+    "text": "それ、ちぃが買った",
+    "file": "ep09_01310.74s"
+  },
+  {
+    "id": "ep09_01313.36s",
+    "n": 212,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 2.79,
+    "text": "秀樹の本と一緒に",
+    "file": "ep09_01313.36s"
+  },
+  {
+    "id": "ep09_01327.12s",
+    "n": 213,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.5,
+    "text": "ちー",
+    "file": "ep09_01327.12s"
+  },
+  {
+    "id": "ep09_01458.64s",
+    "n": 214,
+    "ep": "ep09",
+    "epLabel": "第 9 话",
+    "dur": 1.11,
+    "text": "ちー",
+    "file": "ep09_01458.64s"
+  },
+  {
+    "id": "ep10_00185.34s",
+    "n": 215,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 2.29,
+    "text": "人はみんなあれと一緒",
+    "file": "ep10_00185.34s"
+  },
+  {
+    "id": "ep10_00222.22s",
+    "n": 216,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 3.84,
+    "text": "代わりにはなれても人にはなれない",
+    "file": "ep10_00222.22s"
+  },
+  {
+    "id": "ep10_00226.00s",
+    "n": 217,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 4.39,
+    "text": "それは私がよく知っている",
+    "file": "ep10_00226.00s"
+  },
+  {
+    "id": "ep10_00237.80s",
+    "n": 218,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 1.98,
+    "text": "おかえりなさい",
+    "file": "ep10_00237.80s"
+  },
+  {
+    "id": "ep10_00398.88s",
+    "n": 219,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 2.93,
+    "text": "ひでき",
+    "file": "ep10_00398.88s"
+  },
+  {
+    "id": "ep10_00407.84s",
+    "n": 220,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 2.23,
+    "text": "予備校で嬉しいことある?",
+    "file": "ep10_00407.84s"
+  },
+  {
+    "id": "ep10_00441.80s",
+    "n": 221,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 4.64,
+    "text": "ひできその女の子好きなの",
+    "file": "ep10_00441.80s"
+  },
+  {
+    "id": "ep10_00454.66s",
+    "n": 222,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 8.52,
+    "text": "いってらっしゃい",
+    "file": "ep10_00454.66s"
+  },
+  {
+    "id": "ep10_00723.10s",
+    "n": 223,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 4.9,
+    "text": "私ともう一人の私で",
+    "file": "ep10_00723.10s"
+  },
+  {
+    "id": "ep10_00755.40s",
+    "n": 224,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 4.15,
+    "text": "Cを呼んでいる",
+    "file": "ep10_00755.40s"
+  },
+  {
+    "id": "ep10_00791.30s",
+    "n": 225,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 2.13,
+    "text": "チキ",
+    "file": "ep10_00791.30s"
+  },
+  {
+    "id": "ep10_00809.30s",
+    "n": 226,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 6.09,
+    "text": "G わからない",
+    "file": "ep10_00809.30s"
+  },
+  {
+    "id": "ep10_00823.90s",
+    "n": 227,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 3.02,
+    "text": "秀樹は地位を拾ってくれた",
+    "file": "ep10_00823.90s"
+  },
+  {
+    "id": "ep10_00829.96s",
+    "n": 228,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 2.58,
+    "text": "チーはチーの名前",
+    "file": "ep10_00829.96s"
+  },
+  {
+    "id": "ep10_00832.44s",
+    "n": 229,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 2.08,
+    "text": "ひできがつけてくれた",
+    "file": "ep10_00832.44s"
+  },
+  {
+    "id": "ep10_00850.00s",
+    "n": 230,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 5.6,
+    "text": "ちー 目が覚めて悲劇が教えてくれたことしか知らない",
+    "file": "ep10_00850.00s"
+  },
+  {
+    "id": "ep10_01451.50s",
+    "n": 231,
+    "ep": "ep10",
+    "epLabel": "第 10 话",
+    "dur": 5.43,
+    "text": "ちょびっつ 次回 地位 確かめる",
+    "file": "ep10_01451.50s"
+  },
+  {
+    "id": "ep11_00294.68s",
+    "n": 232,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 2.08,
+    "text": "ひできあそこ",
+    "file": "ep11_00294.68s"
+  },
+  {
+    "id": "ep11_00378.06s",
+    "n": 233,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.3,
+    "text": "チーム",
+    "file": "ep11_00378.06s"
+  },
+  {
+    "id": "ep11_00381.64s",
+    "n": 234,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.65,
+    "text": "ひでき",
+    "file": "ep11_00381.64s"
+  },
+  {
+    "id": "ep11_00385.16s",
+    "n": 235,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.45,
+    "text": "ひでき",
+    "file": "ep11_00385.16s"
+  },
+  {
+    "id": "ep11_00389.52s",
+    "n": 236,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.13,
+    "text": "はい",
+    "file": "ep11_00389.52s"
+  },
+  {
+    "id": "ep11_00409.68s",
+    "n": 237,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.91,
+    "text": "音しなくなって",
+    "file": "ep11_00409.68s"
+  },
+  {
+    "id": "ep11_00420.68s",
+    "n": 238,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.08,
+    "text": "何か",
+    "file": "ep11_00420.68s"
+  },
+  {
+    "id": "ep11_00448.18s",
+    "n": 239,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 2.17,
+    "text": "ひできどうしたの",
+    "file": "ep11_00448.18s"
+  },
+  {
+    "id": "ep11_00450.18s",
+    "n": 240,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 2.09,
+    "text": "具合悪い?",
+    "file": "ep11_00450.18s"
+  },
+  {
+    "id": "ep11_00658.55s",
+    "n": 241,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 3.9,
+    "text": "ひでき",
+    "file": "ep11_00658.55s"
+  },
+  {
+    "id": "ep11_00666.10s",
+    "n": 242,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 3.9,
+    "text": "ひできあの部屋怖い",
+    "file": "ep11_00666.10s"
+  },
+  {
+    "id": "ep11_00671.88s",
+    "n": 243,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 2.28,
+    "text": "ち、確かめる",
+    "file": "ep11_00671.88s"
+  },
+  {
+    "id": "ep11_00803.58s",
+    "n": 244,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.13,
+    "text": "そこ",
+    "file": "ep11_00803.58s"
+  },
+  {
+    "id": "ep11_01112.84s",
+    "n": 245,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.2,
+    "text": "ひでき",
+    "file": "ep11_01112.84s"
+  },
+  {
+    "id": "ep11_01118.12s",
+    "n": 246,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 2.62,
+    "text": "これで怖くない?",
+    "file": "ep11_01118.12s"
+  },
+  {
+    "id": "ep11_01157.66s",
+    "n": 247,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 2.01,
+    "text": "いる",
+    "file": "ep11_01157.66s"
+  },
+  {
+    "id": "ep11_01259.14s",
+    "n": 248,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.25,
+    "text": "大丈夫",
+    "file": "ep11_01259.14s"
+  },
+  {
+    "id": "ep11_01265.44s",
+    "n": 249,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 2.09,
+    "text": "秀樹もう壊",
+    "file": "ep11_01265.44s"
+  },
+  {
+    "id": "ep11_01270.44s",
+    "n": 250,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.28,
+    "text": "よかった",
+    "file": "ep11_01270.44s"
+  },
+  {
+    "id": "ep11_01305.44s",
+    "n": 251,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 1.91,
+    "text": "ひげき",
+    "file": "ep11_01305.44s"
+  },
+  {
+    "id": "ep11_01311.44s",
+    "n": 252,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 6.19,
+    "text": "ちぃっいできまだねる?",
+    "file": "ep11_01311.44s"
+  },
+  {
+    "id": "ep11_01317.44s",
+    "n": 253,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 3.38,
+    "text": "おやすみ",
+    "file": "ep11_01317.44s"
+  },
+  {
+    "id": "ep11_01320.76s",
+    "n": 254,
+    "ep": "ep11",
+    "epLabel": "第 11 话",
+    "dur": 4.57,
+    "text": "また聞こえる",
+    "file": "ep11_01320.76s"
+  },
+  {
+    "id": "ep12_00292.72s",
+    "n": 255,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 1.97,
+    "text": "ネットゲーム?",
+    "file": "ep12_00292.72s"
+  },
+  {
+    "id": "ep12_00487.42s",
+    "n": 256,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 2.65,
+    "text": "ひできと一緒にゲームできる?",
+    "file": "ep12_00487.42s"
+  },
+  {
+    "id": "ep12_00843.82s",
+    "n": 257,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 3.09,
+    "text": "チチ",
+    "file": "ep12_00843.82s"
+  },
+  {
+    "id": "ep12_00849.86s",
+    "n": 258,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 1.72,
+    "text": "わからない",
+    "file": "ep12_00849.86s"
+  },
+  {
+    "id": "ep12_00855.50s",
+    "n": 259,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 2.9,
+    "text": "でも秀樹と一緒じゃなかった",
+    "file": "ep12_00855.50s"
+  },
+  {
+    "id": "ep12_00864.68s",
+    "n": 260,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 1.27,
+    "text": "ちっ",
+    "file": "ep12_00864.68s"
+  },
+  {
+    "id": "ep12_00962.86s",
+    "n": 261,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 2.06,
+    "text": "ちぃ",
+    "file": "ep12_00962.86s"
+  },
+  {
+    "id": "ep12_00976.86s",
+    "n": 262,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 4.28,
+    "text": "魔法回復アイテム",
+    "file": "ep12_00976.86s"
+  },
+  {
+    "id": "ep12_00982.24s",
+    "n": 263,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 2.95,
+    "text": "おかえり、秀樹",
+    "file": "ep12_00982.24s"
+  },
+  {
+    "id": "ep12_00985.10s",
+    "n": 264,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 1.92,
+    "text": "今日もゲームスルー!",
+    "file": "ep12_00985.10s"
+  },
+  {
+    "id": "ep12_00986.76s",
+    "n": 265,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 2.42,
+    "text": "今日はひできと一緒",
+    "file": "ep12_00986.76s"
+  },
+  {
+    "id": "ep12_01265.82s",
+    "n": 266,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 3.17,
+    "text": "ちぃ?ちぃ?何も覚えてない?",
+    "file": "ep12_01265.82s"
+  },
+  {
+    "id": "ep12_01271.40s",
+    "n": 267,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 1.1,
+    "text": "qui",
+    "file": "ep12_01271.40s"
+  },
+  {
+    "id": "ep12_01295.82s",
+    "n": 268,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 4.49,
+    "text": "ひできもうゲームしないの",
+    "file": "ep12_01295.82s"
+  },
+  {
+    "id": "ep12_01305.72s",
+    "n": 269,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 3.87,
+    "text": "チー一緒にゲームできなかった",
+    "file": "ep12_01305.72s"
+  },
+  {
+    "id": "ep12_01314.78s",
+    "n": 270,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 1.48,
+    "text": "ちー",
+    "file": "ep12_01314.78s"
+  },
+  {
+    "id": "ep12_01317.18s",
+    "n": 271,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 2.19,
+    "text": "ち",
+    "file": "ep12_01317.18s"
+  },
+  {
+    "id": "ep12_01319.30s",
+    "n": 272,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 2.64,
+    "text": "ここにある別のゲーム",
+    "file": "ep12_01319.30s"
+  },
+  {
+    "id": "ep12_01434.96s",
+    "n": 273,
+    "ep": "ep12",
+    "epLabel": "第 12 话",
+    "dur": 1.42,
+    "text": "ひでき、これなに?",
+    "file": "ep12_01434.96s"
+  },
+  {
+    "id": "ep13_00230.18s",
+    "n": 274,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 3.26,
+    "text": "いらっきり",
+    "file": "ep13_00230.18s"
+  },
+  {
+    "id": "ep13_00354.56s",
+    "n": 275,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 1.26,
+    "text": "こんにちは",
+    "file": "ep13_00354.56s"
+  },
+  {
+    "id": "ep13_00399.22s",
+    "n": 276,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 2.09,
+    "text": "いっぱいの水",
+    "file": "ep13_00399.22s"
+  },
+  {
+    "id": "ep13_00404.22s",
+    "n": 277,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 1.55,
+    "text": "海",
+    "file": "ep13_00404.22s"
+  },
+  {
+    "id": "ep13_00465.52s",
+    "n": 278,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 2.25,
+    "text": "しょっぱい水",
+    "file": "ep13_00465.52s"
+  },
+  {
+    "id": "ep13_00475.52s",
+    "n": 279,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 1.07,
+    "text": "チップ",
+    "file": "ep13_00475.52s"
+  },
+  {
+    "id": "ep13_00797.88s",
+    "n": 280,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 1.13,
+    "text": "ちぃ",
+    "file": "ep13_00797.88s"
+  },
+  {
+    "id": "ep13_00874.88s",
+    "n": 281,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 2.11,
+    "text": "かい!",
+    "file": "ep13_00874.88s"
+  },
+  {
+    "id": "ep13_00877.68s",
+    "n": 282,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 2.47,
+    "text": "じゃあこれは?えっと",
+    "file": "ep13_00877.68s"
+  },
+  {
+    "id": "ep13_00926.42s",
+    "n": 283,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 3.76,
+    "text": "ちっじゃああれは",
+    "file": "ep13_00926.42s"
+  },
+  {
+    "id": "ep13_00931.72s",
+    "n": 284,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 1.77,
+    "text": "居歴あれは何?",
+    "file": "ep13_00931.72s"
+  },
+  {
+    "id": "ep13_01058.56s",
+    "n": 285,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 1.71,
+    "text": "ひでき泳げない",
+    "file": "ep13_01058.56s"
+  },
+  {
+    "id": "ep13_01151.70s",
+    "n": 286,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 3.09,
+    "text": "チームバッシャーする",
+    "file": "ep13_01151.70s"
+  },
+  {
+    "id": "ep13_01252.68s",
+    "n": 287,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 5.58,
+    "text": "ひでき",
+    "file": "ep13_01252.68s"
+  },
+  {
+    "id": "ep13_01261.28s",
+    "n": 288,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 3.83,
+    "text": "地壁",
+    "file": "ep13_01261.28s"
+  },
+  {
+    "id": "ep13_01268.68s",
+    "n": 289,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 4.97,
+    "text": "ひでき、怒ってる?ちい、いけないことした?",
+    "file": "ep13_01268.68s"
+  },
+  {
+    "id": "ep13_01425.82s",
+    "n": 290,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 7.88,
+    "text": "ひでき夏は暑い?",
+    "file": "ep13_01425.82s"
+  },
+  {
+    "id": "ep13_01446.32s",
+    "n": 291,
+    "ep": "ep13",
+    "epLabel": "第 13 话",
+    "dur": 2.54,
+    "text": "夏は清水先生が来る?",
+    "file": "ep13_01446.32s"
+  },
+  {
+    "id": "ep14_00146.00s",
+    "n": 292,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 3.26,
+    "text": "ひるき、元気ない、病気?",
+    "file": "ep14_00146.00s"
+  },
+  {
+    "id": "ep14_00445.50s",
+    "n": 293,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 1.96,
+    "text": "おかえり",
+    "file": "ep14_00445.50s"
+  },
+  {
+    "id": "ep14_00454.82s",
+    "n": 294,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 2.12,
+    "text": "置いとくといいって",
+    "file": "ep14_00454.82s"
+  },
+  {
+    "id": "ep14_00462.78s",
+    "n": 295,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 2.03,
+    "text": "これが夏?",
+    "file": "ep14_00462.78s"
+  },
+  {
+    "id": "ep14_00532.76s",
+    "n": 296,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 1.8,
+    "text": "こんばんは",
+    "file": "ep14_00532.76s"
+  },
+  {
+    "id": "ep14_00596.88s",
+    "n": 297,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 3.1,
+    "text": "お月様、ひできが教えてくれた。",
+    "file": "ep14_00596.88s"
+  },
+  {
+    "id": "ep14_00686.74s",
+    "n": 298,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 2.08,
+    "text": "秀樹、大丈夫?",
+    "file": "ep14_00686.74s"
+  },
+  {
+    "id": "ep14_00691.74s",
+    "n": 299,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 1.11,
+    "text": "ちぃ",
+    "file": "ep14_00691.74s"
+  },
+  {
+    "id": "ep14_00798.70s",
+    "n": 300,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 2.3,
+    "text": "ちん",
+    "file": "ep14_00798.70s"
+  },
+  {
+    "id": "ep14_00803.12s",
+    "n": 301,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 1.77,
+    "text": "清水先生",
+    "file": "ep14_00803.12s"
+  },
+  {
+    "id": "ep14_00804.66s",
+    "n": 302,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 1.61,
+    "text": "パタンってなった",
+    "file": "ep14_00804.66s"
+  },
+  {
+    "id": "ep14_00986.62s",
+    "n": 303,
+    "ep": "ep14",
+    "epLabel": "第 14 话",
+    "dur": 1.95,
+    "text": "いってらっしゃい",
+    "file": "ep14_00986.62s"
+  },
+  {
+    "id": "ep15_00224.38s",
+    "n": 304,
+    "ep": "ep15",
+    "epLabel": "第 15 话",
+    "dur": 4.67,
+    "text": "ひとつまって何?",
+    "file": "ep15_00224.38s"
+  },
+  {
+    "id": "ep15_00571.86s",
+    "n": 305,
+    "ep": "ep15",
+    "epLabel": "第 15 话",
+    "dur": 1.19,
+    "text": "見てき",
+    "file": "ep15_00571.86s"
+  },
+  {
+    "id": "ep15_00597.42s",
+    "n": 306,
+    "ep": "ep15",
+    "epLabel": "第 15 话",
+    "dur": 4.8,
+    "text": "いい?",
+    "file": "ep15_00597.42s"
+  },
+  {
+    "id": "ep15_00602.16s",
+    "n": 307,
+    "ep": "ep15",
+    "epLabel": "第 15 话",
+    "dur": 5.24,
+    "text": "チー",
+    "file": "ep15_00602.16s"
+  },
+  {
+    "id": "ep16_00098.70s",
+    "n": 308,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 4.49,
+    "text": "それ、ひできのおかず",
+    "file": "ep16_00098.70s"
+  },
+  {
+    "id": "ep16_00113.90s",
+    "n": 309,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.1,
+    "text": "キー",
+    "file": "ep16_00113.90s"
+  },
+  {
+    "id": "ep16_00115.90s",
+    "n": 310,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 4.1,
+    "text": "そろそろひでき帰ってくる",
+    "file": "ep16_00115.90s"
+  },
+  {
+    "id": "ep16_00129.90s",
+    "n": 311,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.15,
+    "text": "ひでき帰ってきた",
+    "file": "ep16_00129.90s"
+  },
+  {
+    "id": "ep16_00183.80s",
+    "n": 312,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.04,
+    "text": "ひできどうしたの?何か?",
+    "file": "ep16_00183.80s"
+  },
+  {
+    "id": "ep16_00209.58s",
+    "n": 313,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.25,
+    "text": "最後まで終わります",
+    "file": "ep16_00209.58s"
+  },
+  {
+    "id": "ep16_00327.08s",
+    "n": 314,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.37,
+    "text": "ちーん",
+    "file": "ep16_00327.08s"
+  },
+  {
+    "id": "ep16_00335.87s",
+    "n": 315,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.89,
+    "text": "ご視聴ありがとうございました",
+    "file": "ep16_00335.87s"
+  },
+  {
+    "id": "ep16_00350.18s",
+    "n": 316,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.27,
+    "text": "ひでき",
+    "file": "ep16_00350.18s"
+  },
+  {
+    "id": "ep16_00484.06s",
+    "n": 317,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.3,
+    "text": "電気",
+    "file": "ep16_00484.06s"
+  },
+  {
+    "id": "ep16_00538.92s",
+    "n": 318,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.95,
+    "text": "まだ元気ない",
+    "file": "ep16_00538.92s"
+  },
+  {
+    "id": "ep16_00550.04s",
+    "n": 319,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.01,
+    "text": "ひでき",
+    "file": "ep16_00550.04s"
+  },
+  {
+    "id": "ep16_00555.54s",
+    "n": 320,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.01,
+    "text": "ちっ",
+    "file": "ep16_00555.54s"
+  },
+  {
+    "id": "ep16_00567.76s",
+    "n": 321,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.32,
+    "text": "行ってきます。",
+    "file": "ep16_00567.76s"
+  },
+  {
+    "id": "ep16_00589.96s",
+    "n": 322,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.19,
+    "text": "チ Europa",
+    "file": "ep16_00589.96s"
+  },
+  {
+    "id": "ep16_00592.96s",
+    "n": 323,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 4.21,
+    "text": "でも元気な愛秀樹を見ると地位こうなる。",
+    "file": "ep16_00592.96s"
+  },
+  {
+    "id": "ep16_00596.96s",
+    "n": 324,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.58,
+    "text": "秀樹お財布を落とした",
+    "file": "ep16_00596.96s"
+  },
+  {
+    "id": "ep16_00603.22s",
+    "n": 325,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.83,
+    "text": "だけどチーは何もしてあげられない",
+    "file": "ep16_00603.22s"
+  },
+  {
+    "id": "ep16_00607.00s",
+    "n": 326,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.56,
+    "text": "地位秀樹に何かしてあげたい",
+    "file": "ep16_00607.00s"
+  },
+  {
+    "id": "ep16_00610.48s",
+    "n": 327,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.5,
+    "text": "元気にしてあげたい",
+    "file": "ep16_00610.48s"
+  },
+  {
+    "id": "ep16_00636.42s",
+    "n": 328,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.34,
+    "text": "これあげたらひでききっと喜ぶ",
+    "file": "ep16_00636.42s"
+  },
+  {
+    "id": "ep16_00646.44s",
+    "n": 329,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.27,
+    "text": "秀樹これで元気",
+    "file": "ep16_00646.44s"
+  },
+  {
+    "id": "ep16_00665.28s",
+    "n": 330,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.22,
+    "text": "どうして?",
+    "file": "ep16_00665.28s"
+  },
+  {
+    "id": "ep16_00677.56s",
+    "n": 331,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.1,
+    "text": "チー",
+    "file": "ep16_00677.56s"
+  },
+  {
+    "id": "ep16_00718.15s",
+    "n": 332,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.43,
+    "text": "ひでき",
+    "file": "ep16_00718.15s"
+  },
+  {
+    "id": "ep16_00760.00s",
+    "n": 333,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 5.69,
+    "text": "こないだひできこうやってぐるぐるやったのを食べてた",
+    "file": "ep16_00760.00s"
+  },
+  {
+    "id": "ep16_00807.24s",
+    "n": 334,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.09,
+    "text": "ちい、秀樹のためにバイトしたのに。",
+    "file": "ep16_00807.24s"
+  },
+  {
+    "id": "ep16_00810.10s",
+    "n": 335,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.32,
+    "text": "秀樹お金いらないって",
+    "file": "ep16_00810.10s"
+  },
+  {
+    "id": "ep16_00812.32s",
+    "n": 336,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.24,
+    "text": "ちい秀樹のために何ができる",
+    "file": "ep16_00812.32s"
+  },
+  {
+    "id": "ep16_00815.48s",
+    "n": 337,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.46,
+    "text": "何をしたら秀樹は喜ぶ?",
+    "file": "ep16_00815.48s"
+  },
+  {
+    "id": "ep16_00835.32s",
+    "n": 338,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.41,
+    "text": "ちぃー",
+    "file": "ep16_00835.32s"
+  },
+  {
+    "id": "ep16_00889.68s",
+    "n": 339,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.94,
+    "text": "次は",
+    "file": "ep16_00889.68s"
+  },
+  {
+    "id": "ep16_00928.74s",
+    "n": 340,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.08,
+    "text": "チッわかった",
+    "file": "ep16_00928.74s"
+  },
+  {
+    "id": "ep16_01045.66s",
+    "n": 341,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.52,
+    "text": "チートスモモで管理人さんに教わって作った",
+    "file": "ep16_01045.66s"
+  },
+  {
+    "id": "ep16_01050.36s",
+    "n": 342,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.98,
+    "text": "秀樹、バイト代は地位が使えって言った。",
+    "file": "ep16_01050.36s"
+  },
+  {
+    "id": "ep16_01057.58s",
+    "n": 343,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.8,
+    "text": "ひでき最近元気なかった",
+    "file": "ep16_01057.58s"
+  },
+  {
+    "id": "ep16_01061.26s",
+    "n": 344,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 4.25,
+    "text": "た 秀樹が元気じゃないとチーも元気なくなる",
+    "file": "ep16_01061.26s"
+  },
+  {
+    "id": "ep16_01065.22s",
+    "n": 345,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.63,
+    "text": "だからちいひできに元気あげたい",
+    "file": "ep16_01065.22s"
+  },
+  {
+    "id": "ep16_01132.42s",
+    "n": 346,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 4.32,
+    "text": "左手は猫の手",
+    "file": "ep16_01132.42s"
+  },
+  {
+    "id": "ep16_01136.64s",
+    "n": 347,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.06,
+    "text": "アクア丁寧に救う",
+    "file": "ep16_01136.64s"
+  },
+  {
+    "id": "ep16_01139.64s",
+    "n": 348,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.7,
+    "text": "いっぱい覚えた",
+    "file": "ep16_01139.64s"
+  },
+  {
+    "id": "ep16_01141.14s",
+    "n": 349,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 3.34,
+    "text": "管理人さんもおいしいって言ってくれた",
+    "file": "ep16_01141.14s"
+  },
+  {
+    "id": "ep16_01150.28s",
+    "n": 350,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.87,
+    "text": "ひでき笑った",
+    "file": "ep16_01150.28s"
+  },
+  {
+    "id": "ep16_01153.10s",
+    "n": 351,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.4,
+    "text": "久しぶりに笑った",
+    "file": "ep16_01153.10s"
+  },
+  {
+    "id": "ep16_01155.40s",
+    "n": 352,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.63,
+    "text": "うれしい",
+    "file": "ep16_01155.40s"
+  },
+  {
+    "id": "ep16_01163.18s",
+    "n": 353,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 2.92,
+    "text": "ひできが笑うとチーム嬉しい",
+    "file": "ep16_01163.18s"
+  },
+  {
+    "id": "ep16_01173.38s",
+    "n": 354,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.61,
+    "text": "ご視聴ありがとうございました",
+    "file": "ep16_01173.38s"
+  },
+  {
+    "id": "ep16_01228.38s",
+    "n": 355,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.91,
+    "text": "ちぃ",
+    "file": "ep16_01228.38s"
+  },
+  {
+    "id": "ep16_01237.38s",
+    "n": 356,
+    "ep": "ep16",
+    "epLabel": "第 16 话",
+    "dur": 1.05,
+    "text": "キー",
+    "file": "ep16_01237.38s"
+  },
+  {
+    "id": "ep17_00214.10s",
+    "n": 357,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.26,
+    "text": "チッチッチッ",
+    "file": "ep17_00214.10s"
+  },
+  {
+    "id": "ep17_00248.88s",
+    "n": 358,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.11,
+    "text": "ちい、サージする。",
+    "file": "ep17_00248.88s"
+  },
+  {
+    "id": "ep17_00267.62s",
+    "n": 359,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.58,
+    "text": "ぷちーーーーー",
+    "file": "ep17_00267.62s"
+  },
+  {
+    "id": "ep17_00283.80s",
+    "n": 360,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.05,
+    "text": "ひでき大丈夫?",
+    "file": "ep17_00283.80s"
+  },
+  {
+    "id": "ep17_00315.06s",
+    "n": 361,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 3.85,
+    "text": "うっうっうっうっ",
+    "file": "ep17_00315.06s"
+  },
+  {
+    "id": "ep17_00610.00s",
+    "n": 362,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 1.5,
+    "text": "チィ Stream",
+    "file": "ep17_00610.00s"
+  },
+  {
+    "id": "ep17_00615.70s",
+    "n": 363,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.24,
+    "text": "てぃの服",
+    "file": "ep17_00615.70s"
+  },
+  {
+    "id": "ep17_00623.34s",
+    "n": 364,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.79,
+    "text": "ちぃ、何か忘れてる?",
+    "file": "ep17_00623.34s"
+  },
+  {
+    "id": "ep17_00630.98s",
+    "n": 365,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 1.65,
+    "text": "地",
+    "file": "ep17_00630.98s"
+  },
+  {
+    "id": "ep17_00775.42s",
+    "n": 366,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 1.54,
+    "text": "秀樹、大丈夫?",
+    "file": "ep17_00775.42s"
+  },
+  {
+    "id": "ep17_00792.52s",
+    "n": 367,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.01,
+    "text": "よかった",
+    "file": "ep17_00792.52s"
+  },
+  {
+    "id": "ep17_00804.82s",
+    "n": 368,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.93,
+    "text": "クレタはもらった時に言う言葉",
+    "file": "ep17_00804.82s"
+  },
+  {
+    "id": "ep17_00857.60s",
+    "n": 369,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.74,
+    "text": "ピー",
+    "file": "ep17_00857.60s"
+  },
+  {
+    "id": "ep17_01020.52s",
+    "n": 370,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.04,
+    "text": "ちー",
+    "file": "ep17_01020.52s"
+  },
+  {
+    "id": "ep17_01063.22s",
+    "n": 371,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.0,
+    "text": "adopting",
+    "file": "ep17_01063.22s"
+  },
+  {
+    "id": "ep17_01071.72s",
+    "n": 372,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 0.98,
+    "text": "きぃー",
+    "file": "ep17_01071.72s"
+  },
+  {
+    "id": "ep17_01081.42s",
+    "n": 373,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 0.94,
+    "text": "T",
+    "file": "ep17_01081.42s"
+  },
+  {
+    "id": "ep17_01089.52s",
+    "n": 374,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 1.22,
+    "text": "ちぃー",
+    "file": "ep17_01089.52s"
+  },
+  {
+    "id": "ep17_01230.16s",
+    "n": 375,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 2.69,
+    "text": "着",
+    "file": "ep17_01230.16s"
+  },
+  {
+    "id": "ep17_01453.62s",
+    "n": 376,
+    "ep": "ep17",
+    "epLabel": "第 17 话",
+    "dur": 1.35,
+    "text": "じぇーん",
+    "file": "ep17_01453.62s"
+  },
+  {
+    "id": "ep18_00151.56s",
+    "n": 377,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.12,
+    "text": "キィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィィ",
+    "file": "ep18_00151.56s"
+  },
+  {
+    "id": "ep18_00355.96s",
+    "n": 378,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 2.78,
+    "text": "いってらっしゃい",
+    "file": "ep18_00355.96s"
+  },
+  {
+    "id": "ep18_00401.78s",
+    "n": 379,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.32,
+    "text": "本当に?",
+    "file": "ep18_00401.78s"
+  },
+  {
+    "id": "ep18_00410.84s",
+    "n": 380,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.52,
+    "text": "本当に",
+    "file": "ep18_00410.84s"
+  },
+  {
+    "id": "ep18_00417.10s",
+    "n": 381,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 3.75,
+    "text": "ひできが病気って思ったら",
+    "file": "ep18_00417.10s"
+  },
+  {
+    "id": "ep18_00420.88s",
+    "n": 382,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 2.8,
+    "text": "胸がキュッて痛くなった",
+    "file": "ep18_00420.88s"
+  },
+  {
+    "id": "ep18_00580.04s",
+    "n": 383,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 6.62,
+    "text": "あの本の続き",
+    "file": "ep18_00580.04s"
+  },
+  {
+    "id": "ep18_00847.32s",
+    "n": 384,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.25,
+    "text": "ひいいいい",
+    "file": "ep18_00847.32s"
+  },
+  {
+    "id": "ep18_00855.82s",
+    "n": 385,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 8.74,
+    "text": "チーの知らないとこ",
+    "file": "ep18_00855.82s"
+  },
+  {
+    "id": "ep18_00864.32s",
+    "n": 386,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 6.0,
+    "text": "ひできの部屋じゃない",
+    "file": "ep18_00864.32s"
+  },
+  {
+    "id": "ep18_00870.20s",
+    "n": 387,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 9.05,
+    "text": "ちーどうしてここにいる",
+    "file": "ep18_00870.20s"
+  },
+  {
+    "id": "ep18_00882.32s",
+    "n": 388,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 2.44,
+    "text": "に、誘拐?",
+    "file": "ep18_00882.32s"
+  },
+  {
+    "id": "ep18_00889.16s",
+    "n": 389,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 2.94,
+    "text": "さらわれた",
+    "file": "ep18_00889.16s"
+  },
+  {
+    "id": "ep18_00891.90s",
+    "n": 390,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.97,
+    "text": "また、それおかず?",
+    "file": "ep18_00891.90s"
+  },
+  {
+    "id": "ep18_00907.00s",
+    "n": 391,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 3.13,
+    "text": "ね。ちぃ、わからないこといっぱい。",
+    "file": "ep18_00907.00s"
+  },
+  {
+    "id": "ep18_00913.96s",
+    "n": 392,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 4.24,
+    "text": "そう、秀樹は、秀樹は地位を拾ってくれた。",
+    "file": "ep18_00913.96s"
+  },
+  {
+    "id": "ep18_00920.66s",
+    "n": 393,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 3.02,
+    "text": "ひできはチーにいろいろ教えてくれる",
+    "file": "ep18_00920.66s"
+  },
+  {
+    "id": "ep18_00937.06s",
+    "n": 394,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 2.89,
+    "text": "小島 よしゆき",
+    "file": "ep18_00937.06s"
+  },
+  {
+    "id": "ep18_00941.66s",
+    "n": 395,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 2.39,
+    "text": "ここどこ?",
+    "file": "ep18_00941.66s"
+  },
+  {
+    "id": "ep18_00948.04s",
+    "n": 396,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 2.8,
+    "text": "さっきこれが",
+    "file": "ep18_00948.04s"
+  },
+  {
+    "id": "ep18_00963.10s",
+    "n": 397,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.39,
+    "text": "ちー覚えた",
+    "file": "ep18_00963.10s"
+  },
+  {
+    "id": "ep18_00964.38s",
+    "n": 398,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.5,
+    "text": "これコトコ",
+    "file": "ep18_00964.38s"
+  },
+  {
+    "id": "ep18_00973.48s",
+    "n": 399,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 3.2,
+    "text": "ジー、ここに誘拐されてきた?",
+    "file": "ep18_00973.48s"
+  },
+  {
+    "id": "ep18_00979.86s",
+    "n": 400,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.66,
+    "text": "どうして?",
+    "file": "ep18_00979.86s"
+  },
+  {
+    "id": "ep18_01010.90s",
+    "n": 401,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 4.28,
+    "text": "ジョビッツチーガー",
+    "file": "ep18_01010.90s"
+  },
+  {
+    "id": "ep18_01017.36s",
+    "n": 402,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.5,
+    "text": "ちーわちー",
+    "file": "ep18_01017.36s"
+  },
+  {
+    "id": "ep18_01022.96s",
+    "n": 403,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 3.62,
+    "text": "チーは最初チーンしか言えなかったから",
+    "file": "ep18_01022.96s"
+  },
+  {
+    "id": "ep18_01056.46s",
+    "n": 404,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 4.59,
+    "text": "ちいはひできがつけてくれた名前",
+    "file": "ep18_01056.46s"
+  },
+  {
+    "id": "ep18_01060.96s",
+    "n": 405,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 3.45,
+    "text": "ひできがつけてくれた",
+    "file": "ep18_01060.96s"
+  },
+  {
+    "id": "ep18_01064.32s",
+    "n": 406,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 2.15,
+    "text": "だからちー",
+    "file": "ep18_01064.32s"
+  },
+  {
+    "id": "ep18_01067.76s",
+    "n": 407,
+    "ep": "ep18",
+    "epLabel": "第 18 话",
+    "dur": 1.73,
+    "text": "大好き",
+    "file": "ep18_01067.76s"
+  },
+  {
+    "id": "ep19_01445.06s",
+    "n": 408,
+    "ep": "ep19",
+    "epLabel": "第 19 话",
+    "dur": 3.66,
+    "text": "地位の特別な人",
+    "file": "ep19_01445.06s"
+  },
+  {
+    "id": "ep19_01448.66s",
+    "n": 409,
+    "ep": "ep19",
+    "epLabel": "第 19 话",
+    "dur": 5.62,
+    "text": "ちょびっつ 次回 地位 求める",
+    "file": "ep19_01448.66s"
+  },
+  {
+    "id": "ep19_01454.20s",
+    "n": 410,
+    "ep": "ep19",
+    "epLabel": "第 19 话",
+    "dur": 4.03,
+    "text": "チーのチーだけの人",
+    "file": "ep19_01454.20s"
+  },
+  {
+    "id": "ep20_00107.51s",
+    "n": 411,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 4.87,
+    "text": "ひできのとき",
+    "file": "ep20_00107.51s"
+  },
+  {
+    "id": "ep20_00121.57s",
+    "n": 412,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 1.61,
+    "text": "チーじゃなかったら",
+    "file": "ep20_00121.57s"
+  },
+  {
+    "id": "ep20_00161.56s",
+    "n": 413,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 2.5,
+    "text": "始めるって何を?",
+    "file": "ep20_00161.56s"
+  },
+  {
+    "id": "ep20_00256.74s",
+    "n": 414,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 1.21,
+    "text": "リボム",
+    "file": "ep20_00256.74s"
+  },
+  {
+    "id": "ep20_00298.06s",
+    "n": 415,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 1.71,
+    "text": "ちー特別",
+    "file": "ep20_00298.06s"
+  },
+  {
+    "id": "ep20_00949.66s",
+    "n": 416,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 1.44,
+    "text": "ビデッキ",
+    "file": "ep20_00949.66s"
+  },
+  {
+    "id": "ep20_01006.82s",
+    "n": 417,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 2.16,
+    "text": "いってき",
+    "file": "ep20_01006.82s"
+  },
+  {
+    "id": "ep20_01010.82s",
+    "n": 418,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 2.17,
+    "text": "ひできひできひでき",
+    "file": "ep20_01010.82s"
+  },
+  {
+    "id": "ep20_01015.82s",
+    "n": 419,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 2.06,
+    "text": "ちわち",
+    "file": "ep20_01015.82s"
+  },
+  {
+    "id": "ep20_01021.82s",
+    "n": 420,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 3.11,
+    "text": "ち、うれしい",
+    "file": "ep20_01021.82s"
+  },
+  {
+    "id": "ep20_01024.82s",
+    "n": 421,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 4.1,
+    "text": "ひできが来てくれて嬉しい",
+    "file": "ep20_01024.82s"
+  },
+  {
+    "id": "ep20_01230.80s",
+    "n": 422,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 1.18,
+    "text": "てぃ",
+    "file": "ep20_01230.80s"
+  },
+  {
+    "id": "ep20_01265.08s",
+    "n": 423,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 3.62,
+    "text": "ひでき、どこ行くの?",
+    "file": "ep20_01265.08s"
+  },
+  {
+    "id": "ep20_01421.28s",
+    "n": 424,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 2.01,
+    "text": "チート秀樹にもある?",
+    "file": "ep20_01421.28s"
+  },
+  {
+    "id": "ep20_01428.34s",
+    "n": 425,
+    "ep": "ep20",
+    "epLabel": "第 20 话",
+    "dur": 2.99,
+    "text": "秀樹とジーの思い出",
+    "file": "ep20_01428.34s"
+  },
+  {
+    "id": "ep21_00220.34s",
+    "n": 426,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 3.3,
+    "text": "ひできお出かけ",
+    "file": "ep21_00220.34s"
+  },
+  {
+    "id": "ep21_00225.74s",
+    "n": 427,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 2.0,
+    "text": "チーク",
+    "file": "ep21_00225.74s"
+  },
+  {
+    "id": "ep21_00235.00s",
+    "n": 428,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 1.79,
+    "text": "チーンバイト楽しい",
+    "file": "ep21_00235.00s"
+  },
+  {
+    "id": "ep21_00248.00s",
+    "n": 429,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 2.66,
+    "text": "Gバイトより今の方がいい",
+    "file": "ep21_00248.00s"
+  },
+  {
+    "id": "ep21_00253.12s",
+    "n": 430,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 1.95,
+    "text": "ちー楽しい",
+    "file": "ep21_00253.12s"
+  },
+  {
+    "id": "ep21_00806.16s",
+    "n": 431,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 2.39,
+    "text": "ひできが様子見てこいって",
+    "file": "ep21_00806.16s"
+  },
+  {
+    "id": "ep21_00811.90s",
+    "n": 432,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 5.88,
+    "text": "ゆずき",
+    "file": "ep21_00811.90s"
+  },
+  {
+    "id": "ep21_00851.42s",
+    "n": 433,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 1.44,
+    "text": "どんなこと?",
+    "file": "ep21_00851.42s"
+  },
+  {
+    "id": "ep21_00858.52s",
+    "n": 434,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 3.12,
+    "text": "新秀樹喜ぶと嬉しい",
+    "file": "ep21_00858.52s"
+  },
+  {
+    "id": "ep21_00861.48s",
+    "n": 435,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 2.0,
+    "text": "ひでき喜ぶなら",
+    "file": "ep21_00861.48s"
+  },
+  {
+    "id": "ep21_00863.44s",
+    "n": 436,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 1.76,
+    "text": "する",
+    "file": "ep21_00863.44s"
+  },
+  {
+    "id": "ep21_01247.30s",
+    "n": 437,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 1.28,
+    "text": "ゆずき",
+    "file": "ep21_01247.30s"
+  },
+  {
+    "id": "ep21_01249.70s",
+    "n": 438,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 1.62,
+    "text": "ゆずき嬉しそうだった",
+    "file": "ep21_01249.70s"
+  },
+  {
+    "id": "ep21_01252.56s",
+    "n": 439,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 2.02,
+    "text": "チームうれしい",
+    "file": "ep21_01252.56s"
+  },
+  {
+    "id": "ep21_01266.72s",
+    "n": 440,
+    "ep": "ep21",
+    "epLabel": "第 21 话",
+    "dur": 3.1,
+    "text": "ジーとヒデキも思い出ある?",
+    "file": "ep21_01266.72s"
+  },
+  {
+    "id": "ep22_00197.50s",
+    "n": 441,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 6.66,
+    "text": "チ、チロルでもらったお金で料理するチ、秀樹の笑顔見たい",
+    "file": "ep22_00197.50s"
+  },
+  {
+    "id": "ep22_00312.06s",
+    "n": 442,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 2.18,
+    "text": "チーム手伝う",
+    "file": "ep22_00312.06s"
+  },
+  {
+    "id": "ep22_00314.24s",
+    "n": 443,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 2.06,
+    "text": "チーバイトしに来た",
+    "file": "ep22_00314.24s"
+  },
+  {
+    "id": "ep22_00321.24s",
+    "n": 444,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 1.11,
+    "text": "じー-,",
+    "file": "ep22_00321.24s"
+  },
+  {
+    "id": "ep22_00337.24s",
+    "n": 445,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 1.07,
+    "text": "チュープ",
+    "file": "ep22_00337.24s"
+  },
+  {
+    "id": "ep22_00405.98s",
+    "n": 446,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 2.07,
+    "text": "違う",
+    "file": "ep22_00405.98s"
+  },
+  {
+    "id": "ep22_00524.98s",
+    "n": 447,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 1.76,
+    "text": "今もそう",
+    "file": "ep22_00524.98s"
+  },
+  {
+    "id": "ep22_00539.34s",
+    "n": 448,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 2.48,
+    "text": "ユミさんが泣いたのはチーのせい",
+    "file": "ep22_00539.34s"
+  },
+  {
+    "id": "ep22_00541.72s",
+    "n": 449,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 1.68,
+    "text": "地位を見て泣いた",
+    "file": "ep22_00541.72s"
+  },
+  {
+    "id": "ep22_00549.04s",
+    "n": 450,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 1.59,
+    "text": "さよなら",
+    "file": "ep22_00549.04s"
+  },
+  {
+    "id": "ep22_00650.86s",
+    "n": 451,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 1.65,
+    "text": "さよならのせい",
+    "file": "ep22_00650.86s"
+  },
+  {
+    "id": "ep22_00660.44s",
+    "n": 452,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 2.31,
+    "text": "さよならどれも同じ",
+    "file": "ep22_00660.44s"
+  },
+  {
+    "id": "ep22_00711.16s",
+    "n": 453,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 2.37,
+    "text": "好きです",
+    "file": "ep22_00711.16s"
+  },
+  {
+    "id": "ep22_00940.98s",
+    "n": 454,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 1.98,
+    "text": "嫌いな人の近くにいたの?",
+    "file": "ep22_00940.98s"
+  },
+  {
+    "id": "ep22_00960.66s",
+    "n": 455,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 2.61,
+    "text": "また、この服を見たら、",
+    "file": "ep22_00960.66s"
+  },
+  {
+    "id": "ep22_00973.48s",
+    "n": 456,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 4.07,
+    "text": "歌いのつらい?どうすればいいの?",
+    "file": "ep22_00973.48s"
+  },
+  {
+    "id": "ep22_01212.80s",
+    "n": 457,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 2.09,
+    "text": "ちー間違えた",
+    "file": "ep22_01212.80s"
+  },
+  {
+    "id": "ep22_01214.84s",
+    "n": 458,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 4.0,
+    "text": "これゆみさんのだって店長言ってた",
+    "file": "ep22_01214.84s"
+  },
+  {
+    "id": "ep22_01234.50s",
+    "n": 459,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 1.68,
+    "text": "私を",
+    "file": "ep22_01234.50s"
+  },
+  {
+    "id": "ep22_01291.14s",
+    "n": 460,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 5.1,
+    "text": "ひできつなぐの幸せ",
+    "file": "ep22_01291.14s"
+  },
+  {
+    "id": "ep22_01438.34s",
+    "n": 461,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 3.16,
+    "text": "その人がそばにいてくれると幸せ。",
+    "file": "ep22_01438.34s"
+  },
+  {
+    "id": "ep22_01454.24s",
+    "n": 462,
+    "ep": "ep22",
+    "epLabel": "第 22 话",
+    "dur": 4.9,
+    "text": "ちょびっつ次回地位決める",
+    "file": "ep22_01454.24s"
+  },
+  {
+    "id": "ep23_00182.70s",
+    "n": 463,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 1.98,
+    "text": "いらっき",
+    "file": "ep23_00182.70s"
+  },
+  {
+    "id": "ep23_00200.24s",
+    "n": 464,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 3.96,
+    "text": "チー",
+    "file": "ep23_00200.24s"
+  },
+  {
+    "id": "ep23_00221.30s",
+    "n": 465,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 5.88,
+    "text": "今でも胸が辛くなる",
+    "file": "ep23_00221.30s"
+  },
+  {
+    "id": "ep23_00230.68s",
+    "n": 466,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 3.74,
+    "text": "大事なものをなくしたのに",
+    "file": "ep23_00230.68s"
+  },
+  {
+    "id": "ep23_00237.34s",
+    "n": 467,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 4.18,
+    "text": "でも私は探している",
+    "file": "ep23_00237.34s"
+  },
+  {
+    "id": "ep23_00637.66s",
+    "n": 468,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 1.8,
+    "text": "おかえりなさい",
+    "file": "ep23_00637.66s"
+  },
+  {
+    "id": "ep23_00715.88s",
+    "n": 469,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 1.18,
+    "text": "いでき",
+    "file": "ep23_00715.88s"
+  },
+  {
+    "id": "ep23_00731.08s",
+    "n": 470,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 4.92,
+    "text": "秀樹、どうしてチーに抱きつく?",
+    "file": "ep23_00731.08s"
+  },
+  {
+    "id": "ep23_01264.18s",
+    "n": 471,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 8.78,
+    "text": "あなたは",
+    "file": "ep23_01264.18s"
+  },
+  {
+    "id": "ep23_01276.82s",
+    "n": 472,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 3.17,
+    "text": "Gは秀樹が好き",
+    "file": "ep23_01276.82s"
+  },
+  {
+    "id": "ep23_01279.90s",
+    "n": 473,
+    "ep": "ep23",
+    "epLabel": "第 23 话",
+    "dur": 3.18,
+    "text": "ひできはちぃが好き?",
+    "file": "ep23_01279.90s"
+  },
+  {
+    "id": "ep24_00099.00s",
+    "n": 474,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 7.1,
+    "text": "あなたは私だけの人?",
+    "file": "ep24_00099.00s"
+  },
+  {
+    "id": "ep24_00109.70s",
+    "n": 475,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 1.34,
+    "text": "地位は秀樹が好き",
+    "file": "ep24_00109.70s"
+  },
+  {
+    "id": "ep24_00288.00s",
+    "n": 476,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 5.96,
+    "text": "邪魔しないで",
+    "file": "ep24_00288.00s"
+  },
+  {
+    "id": "ep24_00687.16s",
+    "n": 477,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 3.92,
+    "text": "フレイヤが消える前に",
+    "file": "ep24_00687.16s"
+  },
+  {
+    "id": "ep24_01113.70s",
+    "n": 478,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 2.16,
+    "text": "ひでき",
+    "file": "ep24_01113.70s"
+  },
+  {
+    "id": "ep24_01224.70s",
+    "n": 479,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 3.99,
+    "text": "ひでき",
+    "file": "ep24_01224.70s"
+  },
+  {
+    "id": "ep24_01228.50s",
+    "n": 480,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 1.35,
+    "text": "ありがとう",
+    "file": "ep24_01228.50s"
+  },
+  {
+    "id": "ep24_01231.26s",
+    "n": 481,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 1.91,
+    "text": "Gパソコン",
+    "file": "ep24_01231.26s"
+  },
+  {
+    "id": "ep24_01233.44s",
+    "n": 482,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 2.46,
+    "text": "地位人間じゃない",
+    "file": "ep24_01233.44s"
+  },
+  {
+    "id": "ep24_01235.80s",
+    "n": 483,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 2.34,
+    "text": "できないこともある",
+    "file": "ep24_01235.80s"
+  },
+  {
+    "id": "ep24_01241.10s",
+    "n": 484,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 1.91,
+    "text": "ひできと一緒にいたい",
+    "file": "ep24_01241.10s"
+  },
+  {
+    "id": "ep24_01317.26s",
+    "n": 485,
+    "ep": "ep24",
+    "epLabel": "第 24 话",
+    "dur": 1.39,
+    "text": "ひでき",
+    "file": "ep24_01317.26s"
+  }
+];
+const AUDIO_BASE = "https://huggingface.co/datasets/chenxin199305/Chobits-Chii-Voice/resolve/main/";
+const PAGE_SIZE = 20;
+
+const state = { q: "", ep: "all", page: 1, current: null, continuous: false };
+
+const listEl = document.getElementById("list");
+const countEl = document.getElementById("count");
+const pagerInfoEl = document.getElementById("pagerInfo");
+const pageNumsEl = document.getElementById("pageNums");
+const prevPageBtn = document.getElementById("prevPage");
+const nextPageBtn = document.getElementById("nextPage");
+const continuousBtn = document.getElementById("continuousBtn");
+const randomBtn = document.getElementById("randomBtn");
+const audio = document.getElementById("audio");
+const nowKicker = document.getElementById("nowKicker");
+const nowTitle = document.getElementById("nowTitle");
+const nowText = document.getElementById("nowText");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const themeBtn = document.getElementById("themeBtn");
+const themeLabel = document.getElementById("themeLabel");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+const byId = new Map(CLIPS.map(c => [c.id, c]));
+const esc = s => s.replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+
+function syncTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const dark = theme === "dark";
+  themeLabel.textContent = dark ? "暗色" : "亮色";
+  const label = dark ? "当前暗色主题，点击切换到亮色" : "当前亮色主题，点击切换到暗色";
+  themeBtn.setAttribute("aria-label", label);
+  themeBtn.title = label;
+  if (themeMeta) themeMeta.content = dark ? "#0e131b" : "#f4f8fd";
+}
+
+syncTheme(document.documentElement.getAttribute("data-theme") || "dark");
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  syncTheme(next);
+  try { localStorage.setItem("chii-theme", next); } catch (e) {}
+});
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return CLIPS.filter(c =>
+    (state.ep === "all" || c.ep === state.ep) &&
+    (!q || (c.text + " " + c.file + " " + c.epLabel).toLowerCase().includes(q))
+  );
+}
+
+function pageCount(list) {
+  return Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+}
+
+function updateNow(c) {
+  nowKicker.textContent = "正在播放 · " + c.epLabel + " · 第 " + c.n + " 条";
+  nowTitle.textContent = c.file;
+  nowText.textContent = c.text;
+  nowText.title = c.text;
+}
+
+function markCurrent() {
+  document.querySelectorAll(".clip").forEach(el => {
+    const on = el.dataset.id === state.current;
+    el.classList.toggle("is-current", on);
+    if (!on) el.classList.remove("is-playing");
+  });
+}
+
+function playClip(id) {
+  const c = byId.get(id);
+  if (!c) return;
+  state.current = id;
+  audio.src = AUDIO_BASE + "wavs/" + c.file + ".wav";
+  audio.load();
+  updateNow(c);
+  markCurrent();
+  audio.play().catch(() => {});
+}
+
+function makeRow(c) {
+  const row = document.createElement("article");
+  row.className = "clip";
+  row.dataset.id = c.id;
+  if (c.id === state.current) {
+    row.classList.add("is-current");
+    if (!audio.paused) row.classList.add("is-playing");
+  }
+  row.innerHTML = `
+    <button class="row-play" type="button" aria-label="播放 ${esc(c.file)}">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <div class="body">
+      <div class="topline">
+        <span class="num">${String(c.n).padStart(3, "0")}</span>
+        <span class="ep">${esc(c.epLabel)}</span>
+        <span class="dur">${c.dur.toFixed(2)} s</span>
+        <span class="file" title="${esc(c.file)}">${esc(c.file)}</span>
+      </div>
+      <p class="ja" lang="ja" title="${esc(c.text)}">${esc(c.text)}</p>
+    </div>`;
+  row.querySelector(".row-play").addEventListener("click", () => {
+    if (state.current === c.id) {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    } else {
+      playClip(c.id);
+    }
+  });
+  return row;
+}
+
+function renderList(list) {
+  const start = (state.page - 1) * PAGE_SIZE;
+  const items = list.slice(start, start + PAGE_SIZE);
+  listEl.innerHTML = "";
+  if (!items.length) {
+    listEl.innerHTML = '<p class="empty">没有匹配的片段。换个关键词或集数试试。</p>';
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  items.forEach(c => frag.appendChild(makeRow(c)));
+  listEl.appendChild(frag);
+}
+
+function pageNumbers(current, total) {
+  const wanted = new Set([1, total, current - 2, current - 1, current, current + 1, current + 2]);
+  const nums = [...wanted].filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
+  const out = [];
+  let last = 0;
+  for (const n of nums) {
+    if (last && n - last > 1) out.push("…");
+    out.push(n);
+    last = n;
+  }
+  return out;
+}
+
+function renderPager(list) {
+  const pages = pageCount(list);
+  prevPageBtn.disabled = state.page <= 1;
+  nextPageBtn.disabled = state.page >= pages;
+  pageNumsEl.innerHTML = "";
+  for (const n of pageNumbers(state.page, pages)) {
+    if (n === "…") {
+      const gap = document.createElement("span");
+      gap.className = "gap";
+      gap.textContent = "…";
+      pageNumsEl.appendChild(gap);
+      continue;
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.page = String(n);
+    btn.textContent = String(n);
+    btn.className = n === state.page ? "on" : "";
+    btn.setAttribute("aria-label", "第 " + n + " 页");
+    if (n === state.page) btn.setAttribute("aria-current", "page");
+    pageNumsEl.appendChild(btn);
+  }
+  if (!list.length) {
+    pagerInfoEl.textContent = "共 0 条";
+  } else {
+    const from = (state.page - 1) * PAGE_SIZE + 1;
+    const to = Math.min(state.page * PAGE_SIZE, list.length);
+    pagerInfoEl.textContent = `第 ${from}–${to} 条 / 共 ${list.length} 条 · 第 ${state.page} / ${pages} 页`;
+  }
+}
+
+function renderAll(scroll = false) {
+  const list = filtered();
+  const pages = pageCount(list);
+  if (state.page > pages) state.page = pages;
+  if (state.page < 1) state.page = 1;
+  countEl.textContent = list.length;
+  renderList(list);
+  renderPager(list);
+  if (scroll) {
+    listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function setContinuous(on) {
+  state.continuous = on;
+  continuousBtn.textContent = on ? "停止连播" : "连续播放";
+  continuousBtn.classList.toggle("active", on);
+  if (!on) return;
+  const list = filtered();
+  if (!list.length) {
+    setContinuous(false);
+    return;
+  }
+  const idx = list.findIndex(c => c.id === state.current);
+  if (idx >= 0) {
+    const page = Math.floor(idx / PAGE_SIZE) + 1;
+    if (page !== state.page) {
+      state.page = page;
+      renderAll();
+    }
+    audio.play().catch(() => {});
+  } else {
+    state.page = 1;
+    renderAll();
+    playClip(list[0].id);
+  }
+}
+
+function advance(delta) {
+  const list = filtered();
+  if (!list.length) return;
+  let idx = list.findIndex(c => c.id === state.current);
+  if (idx < 0) idx = delta > 0 ? -1 : 0;
+  let next = idx + delta;
+  if (next < 0) next = 0;
+  if (next >= list.length) {
+    if (delta > 0) {
+      setContinuous(false);
+      return;
+    }
+    next = list.length - 1;
+  }
+  const target = list[next];
+  const page = Math.floor(next / PAGE_SIZE) + 1;
+  if (page !== state.page) {
+    state.page = page;
+    renderAll();
+    listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  playClip(target.id);
+}
+
+function startRandom() {
+  const list = filtered();
+  if (!list.length) return;
+  let pick = list[Math.floor(Math.random() * list.length)];
+  if (list.length > 1 && pick.id === state.current) {
+    pick = list[(list.indexOf(pick) + 1) % list.length];
+  }
+  const idx = list.indexOf(pick);
+  const page = Math.floor(idx / PAGE_SIZE) + 1;
+  state.page = page;
+  renderAll();
+  playClip(pick.id);
+}
+
+audio.addEventListener("play", () => {
+  document.querySelectorAll(".clip").forEach(el => {
+    el.classList.toggle("is-playing", el.dataset.id === state.current);
+  });
+});
+audio.addEventListener("pause", () => {
+  document.querySelectorAll(".clip").forEach(el => el.classList.remove("is-playing"));
+});
+audio.addEventListener("ended", () => {
+  document.querySelectorAll(".clip").forEach(el => el.classList.remove("is-playing"));
+  if (state.continuous) advance(1);
+});
+audio.addEventListener("error", () => {
+  if (state.current) nowText.textContent = "音频加载失败，请检查网络后重试。";
+});
+
+let searchTimer;
+document.getElementById("q").addEventListener("input", e => {
+  clearTimeout(searchTimer);
+  const value = e.target.value;
+  searchTimer = setTimeout(() => {
+    state.q = value;
+    state.page = 1;
+    renderAll();
+  }, 120);
+});
+document.getElementById("ep").addEventListener("change", e => {
+  state.ep = e.target.value;
+  state.page = 1;
+  renderAll();
+});
+continuousBtn.addEventListener("click", () => setContinuous(!state.continuous));
+randomBtn.addEventListener("click", startRandom);
+prevBtn.addEventListener("click", () => advance(-1));
+nextBtn.addEventListener("click", () => advance(1));
+prevPageBtn.addEventListener("click", () => {
+  if (state.page > 1) {
+    state.page -= 1;
+    renderAll(true);
+  }
+});
+nextPageBtn.addEventListener("click", () => {
+  if (state.page < pageCount(filtered())) {
+    state.page += 1;
+    renderAll(true);
+  }
+});
+pageNumsEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-page]");
+  if (!btn) return;
+  state.page = Number(btn.dataset.page);
+  renderAll(true);
+});
+
+renderAll();
+</script>
+</body>
+</html>

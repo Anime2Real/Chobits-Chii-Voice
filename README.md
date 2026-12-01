@@ -22,6 +22,7 @@ pretty_name: Chobits-Chii-Voice v1.0
 		<a href="https://madewithlove.org.in"><img alt="Made with Love" src="https://img.shields.io/badge/Made%20with-Love-ff69b4.svg"></a>
 		<a href="https://github.com/Anime2Real/Chobits-Chii-Voice"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Chobits--Chii--Voice-181717?logo=github"></a>
 		<a href="https://huggingface.co/datasets/chenxin199305/Chobits-Chii-Voice"><img alt="Hugging Face Dataset" src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Chobits--Chii--Voice-yellow"></a>
+		<a href="https://anime2real.github.io/Chobits-Chii-Voice/"><img alt="Listen on GitHub Pages" src="https://img.shields.io/badge/Listen-GitHub%20Pages-2f6fa8"></a>
 		<a href="LICENSE"><img alt="License: CC BY-NC-SA 4.0" src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg"></a>
 	</p>
 	<p>
@@ -35,6 +36,8 @@ pretty_name: Chobits-Chii-Voice v1.0
 > ⚠️ 注意：原始动画音频的版权归其权利方所有。本数据集仅供学习与研究使用，请勿用于商业用途。
 
 > 🧪 **状态（2026-12-01）**：**v1.0 冻结版**，共 **485 条 / 21.30 分钟**，覆盖 TV 全 24 话（总集篇除外）；全部片段经人工复听确认。
+
+> **在线试听**：[anime2real.github.io/Chobits-Chii-Voice](https://anime2real.github.io/Chobits-Chii-Voice/) · 485 条音频分页试听（每页 20 条），支持亮/暗主题、搜索筛选与跨页连续播放；音频仍从 Hugging Face 加载，不随仓库分发。
 
 《人形电脑天使心》(Chobits) 中 **小叽 (Chii / ちぃ)** 角色的语音数据集，可用于语音合成 (TTS)、声音克隆等任务的训练与微调。
 
