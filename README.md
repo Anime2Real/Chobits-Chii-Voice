@@ -11,7 +11,7 @@ tags:
 - anime
 task_categories:
 - text-to-speech
-pretty_name: Chobits-Chii-Voice
+pretty_name: Chobits-Chii-Voice v1.0
 ---
 
 <div align="center">
@@ -33,6 +33,8 @@ pretty_name: Chobits-Chii-Voice
 > 💖 如果这个项目对你有帮助，欢迎在 [GitHub](https://github.com/Anime2Real/Chobits-Chii-Voice) 点个 Star、在 [Hugging Face](https://huggingface.co/datasets/chenxin199305/Chobits-Chii-Voice) 点个 Like —— 你的支持能让更多人发现小叽！
 
 > ⚠️ 注意：原始动画音频的版权归其权利方所有。本数据集仅供学习与研究使用，请勿用于商业用途。
+
+> 🧪 **状态（2026-12-01）**：**v1.0 冻结版**，共 **485 条 / 21.30 分钟**，覆盖 TV 全 24 话（总集篇除外）；全部片段经人工复听确认。
 
 《人形电脑天使心》(Chobits) 中 **小叽 (Chii / ちぃ)** 角色的语音数据集，可用于语音合成 (TTS)、声音克隆等任务的训练与微调。
 
@@ -199,6 +201,14 @@ AWS_CONFIG_FILE=$PWD/.dvc/aws_config dvc pull
   howpublished = {\url{https://huggingface.co/datasets/chenxin199305/Chobits-Chii-Voice}}
 }
 ```
+
+## 📝 变更记录
+
+| 日期 | 版本 | 内容 |
+|---|---|---|
+| 2026-12-01 | v1.0 | 冻结 485 条 / 21.30 分钟（含 2026-11-14 非小叽片段修订）；补充版本标识与 HF 数据集卡 |
+
+HF v1.0 数据集卡 commit：`676537ee19535d89f30fc46d046af19fed347ecb`。
 
 ## 🙏 相关项目
 
