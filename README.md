@@ -37,7 +37,7 @@ pretty_name: Chobits-Chii-Voice v1.0
 
 > 🧪 **状态（2026-12-01）**：**v1.0 冻结版**，共 **485 条 / 21.30 分钟**，覆盖 TV 全 24 话（总集篇除外）；全部片段经人工复听确认。
 
-> **在线试听**：[anime2real.github.io/Chobits-Chii-Voice](https://anime2real.github.io/Chobits-Chii-Voice/) · 485 条音频分页试听（每页 20 条），支持亮/暗主题、搜索筛选与跨页连续播放；音频仍从 Hugging Face 加载，不随仓库分发。
+> **在线试听**：[anime2real.github.io/Chobits-Chii-Voice](https://anime2real.github.io/Chobits-Chii-Voice/) · 485 条音频分页试听（每页 20 条），支持亮/暗主题、搜索筛选、排序、随机/连续播放与固定播放器；音频仍从 Hugging Face 加载，不随仓库分发。
 
 《人形电脑天使心》(Chobits) 中 **小叽 (Chii / ちぃ)** 角色的语音数据集，可用于语音合成 (TTS)、声音克隆等任务的训练与微调。
 
